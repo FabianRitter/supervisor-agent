@@ -10,16 +10,28 @@ six-step thesis writing method taught by Prof. Chng Eng Siong (NTU).
 
 ## Quick start
 
-1. Open this folder in Claude Code:
+1. Clone this repository anywhere on your machine:
    ```
-   cd Supervisor-Agent
-   claude
+   git clone git@github.com:FabianRitter/supervisor-agent.git
    ```
-2. Attach or reference the student's document in the prompt. Examples:
+2. Launch Claude Code **from the cloned repository root** and add the directory
+   that contains your document(s) with `--add-dir`:
+   ```
+   claude --dangerously-skip-permissions --add-dir /path/to/your/documents
+   ```
+   - `--dangerously-skip-permissions` lets the agent run tools without a
+     permission prompt for every Read / Bash call during a review.
+   - `--add-dir` grants the agent access to the folder that holds your
+     abstract, writing plan, or chapter drafts. Supply more than one `--add-dir`
+     flag if your documents live in multiple places.
+
+   No `cd` step is required — launching from the cloned repo root is what makes
+   the skills in `.claude/skills/` available to the session.
+3. Attach or reference the student's document in the prompt. Examples:
    - "Review the abstract in `abstract.md`"
    - "Check my writing plan at `thesis_outline.md`"
    - "Supervisor feedback on Chapter 3 at `chapter3.tex`"
-3. The agent auto-detects what **stage** the document represents and runs the
+4. The agent auto-detects what **stage** the document represents and runs the
    matching review skill. No flags, no setup, no configuration.
 
 If the auto-detection picks the wrong stage, override it explicitly:
@@ -45,7 +57,7 @@ If the auto-detection picks the wrong stage, override it explicitly:
 
 The method itself is documented in Aaron Kwok's tutorial on OneDrive
 (`Proposal-PhD/PhD-Thesis/Aaron-tutorial/thesis_writing_tutorial/`). This repo
-contains only the agent and the calibration corpus.
+contains only the agent and a single finished-thesis reference.
 
 ---
 
@@ -58,8 +70,8 @@ Produces annotations tagged with 17 labels (`OVERCLAIM`, `FRAGMENT`, `RUN-ON`,
 `CAPITALISATION`, `ATTRIBUTION`, `EQUATION`, `SINGLE-PARA`, `SCOPE`,
 `MISSING-REF`, `PUNCTUATION`, `LOGIC`) and three severities
 (`MUST-FIX`, `SHOULD-FIX`, `MINOR`). Calibrated on dated real quotes from
-Prof. Chng, Dr. Nancy F. Chen, and chapter reviewer Jeremy Wong. Pet peeves
-ordered by frequency are at the top of `SKILL.md`.
+Prof. Chng and chapter reviewer Jeremy Wong. Pet peeves ordered by frequency
+are at the top of `SKILL.md`.
 
 ### `list-of-questions` (stage 2)
 Reviews the writing plan — the numbered chapter/section hierarchy with page
@@ -76,8 +88,8 @@ budgets and bullet questions. Catches the supervisor's structural concerns:
 - **Page-budget balance and math** — subsection totals must sum to section
   totals; Ch 2 must be balanced against the contribution chapters.
 - **No duplicate related-work** — contribution chapters cannot re-review Ch 2.
-- **Figure cues** — wherever prose cannot carry the point, a figure must be
-  placeholdered.
+- **Figure cues** — wherever prose cannot carry the point, a figure is
+  suggested.
 - **Terseness** — bullets are questions, not statements, and one clause each.
 
 ### `point-form-answers` (stage 5)
@@ -108,9 +120,9 @@ sentence-level checks, formatting conventions, pre-submission checklist.
 ## Example session
 
 ```
-$ claude
+$ claude --dangerously-skip-permissions --add-dir ~/my-thesis
 
-> Check the writing plan at 2-revise/thesis_outline_questions-refactor-with-pages-14April.md
+> Check the writing plan at ~/my-thesis/thesis_outline.md
 
 [auto-detects: hierarchy + page budgets + question bullets, no answers → stage 2]
 [loads list-of-questions skill]
@@ -156,12 +168,13 @@ Supervisor-Agent/
 │       └── feedback-revision/
 │           └── SKILL.md
 │
-├── 2-revise/                                ← drop documents here for Stage-2 review (author's own plan included as calibration)
-├── student1-example-list-of-questions/      ← another student's plan + supervisor feedback
-├── student2-example-list-of-questions/      ← another student's plan + multi-round feedback
-├── thesis-to-follow/                        ← John Dennis PhD thesis 2014 (finished shape)
-└── Notes on Thesis Writing from Prof/       ← raw supervisor notes + dated meeting summaries
+├── voice-versions/                          ← alternative prose variants of each skill
+└── thesis-to-follow/                        ← John Dennis PhD thesis 2014 (finished shape)
 ```
+
+Private calibration material (student documents, unpublished supervisor notes,
+the author's in-progress revision reports) is kept outside the public repo via
+`.gitignore`.
 
 ---
 
@@ -209,6 +222,7 @@ and literature review). Format per existing entries:
 
 - **Prof. Chng Eng Siong** (NTU) — thesis writing method and the majority of the
   supervisor-voice calibration quotes.
-- **Dr. Nancy F. Chen** — co-supervisor voice calibration.
 - **Jeremy Wong** — chapter-level reviewer; shorthand annotations.
 - **Aaron Kwok Chin Yuen** — the six-step tutorial this agent mirrors.
+- **Fabian Ritter Gutierrez** — compiling supervisor feedback across multiple
+  students and creating this agent.

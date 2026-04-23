@@ -3,3 +3,13 @@
 *.swp
 .idea/
 .vscode/
+
+# Private calibration material and author's local working directories.
+# These folders hold student documents, unpublished supervisor notes,
+# and in-progress revision reports that must not be pushed to the public repo.
+2-revise/
+revisions/
+Notes on Thesis Writing from Prof/
+student1-example-list-of-questions/
+student2-example-list-of-questions/
+v1-feedback/

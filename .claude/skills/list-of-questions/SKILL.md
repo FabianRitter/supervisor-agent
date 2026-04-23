@@ -34,7 +34,35 @@ The guiding principle, in the supervisor's own words: **"The idea is to present 
 
 ## 2. Review Procedure
 
-A list-of-questions review has three passes and a verdict. Always produce all four, in this order. Do not interleave passes.
+A list-of-questions review begins with a document-scale classification, then runs four passes and a verdict. Always produce the classification at the top of the review and all five passes in order. Do not interleave passes.
+
+### Pre-pass — Classify the document by scale
+
+Before Pass 1, read the total declared page count and count the contribution chapters (a contribution chapter is one that presents a novel method or experimental study, as opposed to Introduction, Literature Review, or Conclusion). Classify and state the classification in the first line of the review so the reader knows which page-budget expectations are being applied.
+
+| Classification | Trigger | Expected total | Contribution chapters |
+|---|---|---|---|
+| **PhD thesis** | Total pages ≥ 80, **or** ≥ 2 contribution chapters declared | 100–115 p | ≥ 2 (typically 3) |
+| **QE proposal** | 45 ≤ total pages ≤ 80 **and** exactly 1 contribution chapter | ~55–65 p | 1 |
+| **Master's thesis plan** | Total pages < 50 **and** exactly 1 contribution chapter | ~30–50 p | 1 |
+| **Ambiguous** | Does not fit the rows above cleanly | — | — |
+
+**Do not flag the following under QE or master's classification:**
+
+- "Only one contribution chapter" — this is expected.
+- "Total pages below 100" — this is expected.
+- "Too few chapters" — 4 chapters (Intro / Lit / Contribution / Conclusion) is the canonical QE shape.
+
+**Do still flag** mapping, gap placement, pyramid, history, summary handoff, non-questions, benchmark consistency, page-math arithmetic, duplicate related-work, and flat-list grouping at every scale. Those rules are scale-invariant.
+
+**Scale-sensitive thresholds:**
+
+- Ch 2 vs contribution balance: PhD = within 10 p; QE/master's = within 5 p of the single contribution chapter.
+- History bullets: required at every scale, but one history bullet per lit subsection is enough at master's scale (PhD expects one per subsection plus a broader field-timeline figure in Ch 2.1).
+
+**Ambiguous documents:** if a plan has 75 p and one contribution chapter declared but calls itself a "PhD thesis", treat as Ambiguous. State the ambiguity at the top of the review and ask the student in the verdict which format they intend.
+
+**User override** takes precedence over the heuristic. If the user says "this is a QE" or "this is a PhD plan", use that classification.
 
 ### Pass 1 — Structural (chapter-level)
 
@@ -44,7 +72,7 @@ Read the full plan once and answer the following before writing any annotations:
 2. **Chapter balance.** Is Chapter 2 (literature review) within 10 pages of each contribution chapter? Is any contribution chapter more than 50 % larger than another without justification?
 3. **Ch 2 ordering vs contributions.** Does the order of Ch 2 subsections follow the order of contribution chapters (i.e. if the contributions are Ch 3, Ch 4, Ch 5, the lit review subsections should mirror that sequence)?
 4. **Explicit mapping.** Does the Ch 2 opening (or the end of each Ch 2 subsection) state which contribution chapter each literature subsection motivates? Silence here is a MUST-FIX.
-5. **Gap placement.** Are research gaps embedded at the end of each relevant Ch 2 subsection, or collected in a single closing "2.x Research Gaps" section? The latter is wrong.
+5. **Gap placement.** Where do the research gaps live? The defect to flag is a single terminal "Research Gaps" section at the **end of Chapter 2** that lumps every gap together after all the literature has been reviewed — by then the reader has lost the thread and cannot tell which gap motivates which contribution. Acceptable placements: (a) a short gap paragraph at the end of each lit subsection, or (b) a dedicated gap subsection positioned **immediately after the topic section it responds to** (e.g., §2.2 reviews SSL for speech, §2.3 is the gap for SSL for speech, then §2.4 moves to the next topic). Both keep the gap adjacent to the literature that exposes it. Flag `GAP-PLACEMENT` only when the gaps are deferred to the final section of Ch 2.
 6. **Duplicate related-work.** Does any contribution chapter (Ch 3, 4, 5, …) contain its own `Related Work` section that re-reviews material already in Ch 2? If so, flag it.
 7. **Benchmark consistency.** Are the evaluation benchmarks introduced in Ch 2 actually used in every contribution chapter, or does one chapter quietly use a subset with no justification?
 8. **Pyramid opener.** Does each chapter's first section open broad (what/why/history/progression) before narrowing? Or does it dive straight into the method?
@@ -57,8 +85,10 @@ Output Pass 1 as a numbered list under `## Structural Issues`. One line per issu
 ## Structural Issues
 
 1. [MUST-FIX] Page math: Ch 3 subsections sum to 25 p, but Ch 3 is declared at 27 p.
-2. [MUST-FIX] Gap placement: a single §2.4 Research Gaps section collects all
-   three gaps. Dissolve it; embed one gap paragraph at the end of §2.2 and §2.3.
+2. [MUST-FIX] Gap placement: §2.5 Research Gaps at the end of Ch 2 collects
+   all three gaps. Either embed each gap at the end of the relevant lit
+   subsection, or split them into topic-adjacent gap subsections (e.g. §2.3
+   immediately after §2.2).
 3. [SHOULD-FIX] Balance: Ch 2 = 25 p, Ch 3 = 27 p, Ch 4 = 19 p, Ch 5 = 23 p.
    Ch 4 is thin — why?
 4. [MINOR] Ch 5 §5.1 has 6 flat subsections. Consider grouping 5.1.5 + 5.1.6
@@ -144,7 +174,7 @@ Use these labels consistently. They are tuned to writing-plan review and are dis
 |---|---|
 | `PYRAMID` | Opening narrows too fast; no broad what/why/history before mechanism |
 | `MISSING-HISTORY` | No question asks about history, progression, or current relevance |
-| `GAP-PLACEMENT` | Research gap collected in a separate section instead of at the end of the relevant lit subsection |
+| `GAP-PLACEMENT` | Research gaps deferred to a single terminal section at the end of Ch 2 (a gap section placed immediately after its topic section, or a short gap paragraph at the end of each lit subsection, is fine) |
 | `MAPPING` | Ch 2 does not explicitly state which contribution chapter each subsection motivates |
 | `BALANCE` | Chapter-level page budgets are unbalanced (Ch 2 vs contributions, or contributions vs each other) |
 | `PAGE-MATH` | Subsection page totals do not sum to the declared section/chapter total |
@@ -174,11 +204,13 @@ Figure suggestions carry **no severity** — they are not defects. See Pass 4.
 
 Use these as positive calibration when writing the verdict. A well-shaped writing plan has the following properties:
 
+The page-budget numbers below assume **PhD-thesis scale**. For QE or master's scale, halve the chapter targets proportionally (QE: Ch 1 ≈ 4 pp, Ch 2 ≈ 15 pp, single contribution chapter ≈ 25–30 pp, Ch 4 ≈ 4–5 pp; master's scales lower still). The structural rules (mapping, gap placement, summary handoff, etc.) are identical at all scales.
+
 1. **Ch 1 (intro, ≈ 5 pp)** opens with what/why and ends with a one-page organisation map. Numbers and specific method names do not appear in Ch 1 except in the contributions list.
-2. **Ch 2 (literature, ≈ 25 pp)** has a chapter abstract that names the contribution-chapter mapping explicitly. Each literature theme ends with a one-paragraph research gap pointing to the contribution chapter it motivates. The order of themes in Ch 2 follows the order of contribution chapters.
+2. **Ch 2 (literature, ≈ 25 pp)** has a chapter abstract that names the contribution-chapter mapping explicitly. Every research gap sits adjacent to the literature that exposes it — either as a one-paragraph coda at the end of each theme subsection, or as a dedicated gap subsection placed immediately after its topic section (e.g., §2.3 Gap for SSL-for-speech directly after §2.2 SSL-for-speech). What the shape forbids is one terminal "Research Gaps" section at the end of Ch 2 that lumps every gap together after all the literature has been reviewed. The order of themes in Ch 2 follows the order of contribution chapters.
 3. **Each contribution chapter (≈ 20–27 pp)** has: motivation → (brief) positioning against Ch 2 → method → setup → results → summary. The Related Work section, if present, is one paragraph that cross-references Ch 2.
 4. **Ch n (conclusion, ≈ 5 pp)** names each contribution, revisits the gaps, and proposes future work.
-5. **Page budget sums** cleanly at section, chapter, and thesis level, and the thesis total is within the agreed target.
+5. **Page budget sums** cleanly at section, chapter, and thesis level, and the total is within the agreed target for the detected classification (PhD ≈ 100–115 p; QE ≈ 55–65 p; master's ≈ 30–50 p).
 6. **Figure slots are identified** (not necessarily filled). The well-shaped plan leaves room for figures in the natural places — Ch 1 problem overview, Ch 1.2 contribution overview, each method section, each results subsection with a main finding. Whether the student pre-commits to placeholders is a style choice; this skill suggests slots in Pass 4 rather than requiring them.
 
 A bundled example of a plan that is broadly well-shaped is at
@@ -196,14 +228,33 @@ These examples are paraphrased from real supervisor feedback on student writing 
 
 ### Example 1 — Gap placement
 
+Terminal gap section — flag:
+
 ```
-[§2.4 heading] GAP-PLACEMENT (MUST-FIX):
-"2.4 Summary and Research Gaps"
-→ Comment: Research gaps in a single closing section instead of embedded at the
-  end of each lit subsection. Which gap supports Ch 3? Ch 4? Ch 5?
-→ Fix: Dissolve §2.4. At the end of §2.2 add one paragraph stating the gap
-  that motivates Ch 3. At the end of §2.3 do the same for Ch 4 and Ch 5.
+[§2.5 heading] GAP-PLACEMENT (MUST-FIX):
+"2.5 Summary and Research Gaps" (appearing at the end of Ch 2 after §2.2,
+§2.3, and §2.4 have reviewed all three themes)
+→ Comment: Gaps deferred to a single terminal section at the end of Ch 2.
+  By §2.5 the reader has lost the thread — which gap supports Ch 3? Ch 4?
+  Ch 5?
+→ Fix: Dissolve §2.5. Either embed each gap as a short paragraph at the end
+  of the lit subsection that exposed it, or move each gap into its own
+  subsection directly after the matching topic (e.g., §2.3 Gap for SSL
+  immediately after §2.2 SSL literature).
 ```
+
+Gap section adjacent to the topic it responds to — **acceptable, do not flag**:
+
+```
+§2.2 SSL for speech and music [4 p]
+§2.3 Research gap in SSL robustness [1 p]       ← gap sits beside its topic
+§2.4 Model merging for speech [4 p]
+§2.5 Research gap in merging under domain shift [1 p]
+```
+
+This pattern keeps every gap adjacent to the literature that exposes it,
+which is the property the supervisor actually wants. No `GAP-PLACEMENT`
+flag here.
 
 ### Example 2 — Balance
 
