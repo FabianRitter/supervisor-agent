@@ -131,6 +131,21 @@ Every review, regardless of stage, ends with a **Summary Verdict** of three to f
 
 Do not produce a review without a verdict. Do not pad the verdict with praise for things that are merely adequate.
 
+### Punctuation rule — no em-dashes in report output
+
+**Do not use em-dashes (`—`) anywhere in a review or report produced by any skill in this repo.** This applies to structural issue lists, section-by-section annotations, bullet-level annotations, figure suggestions, verdicts, and any embedded code-fence templates the skills emit. It applies regardless of whether the em-dash is standalone ("Ch 4 is thin — why?") or used parenthetically ("— text —").
+
+Rewrites, in order of preference:
+
+1. **Two sentences.** Split at the em-dash and use a period. *"Ch 4 is thin. Why?"*
+2. **A comma or semicolon** when the clauses are tightly linked. *"Ch 4 is thin, and the supervisor will ask why."*
+3. **Parentheses** for an aside. *"Ch 4 is thin (about 19 pages compared with 27)."*
+4. **A colon** when introducing a list, example, or explanation. *"Ch 4 has one blocker: no page-budget math."*
+
+Hyphens (`-`) and en-dashes (`–`) are unaffected and remain correct for compound modifiers ("task-arithmetic") and numeric ranges ("2018–2026"). Only the em-dash (`—`, U+2014) is banned in report output.
+
+This is a project-wide convention. Skill authors must not reintroduce em-dashes in the review templates within `SKILL.md` bundled examples, and the agent must not emit them in any review text it generates.
+
 ---
 
 ## On-disk corpus (for calibration, not for critique)
