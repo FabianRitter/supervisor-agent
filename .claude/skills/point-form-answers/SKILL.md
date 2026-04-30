@@ -38,7 +38,29 @@ The register matches the `list-of-questions` skill: short bullets, often phrased
 
 ## 2. Review Procedure
 
-Four passes, in order. Always produce all four.
+A short banner first, then four passes, then a verdict. Always produce all of them, in this order.
+
+### Pass 0 — Banner
+
+Open every report with this block, before Pass 1:
+
+```
+**Stage:** Step 5 (point-form answers)
+**Step-2 reference:** [Provided | Inferred from this document | Missing]
+**Structural shell:** [Approved | Unreviewed]
+**Scope of review:** Content reasonableness. Does each answer plausibly support what the chapter will claim in Step 6?
+```
+
+Decide each banner field as follows:
+
+- **Step-2 reference: Provided** if the user attached the Step-2 plan file. **Inferred from this document** if the user only attached the Step-5 file and the question headers are intact (use them as the implicit plan). **Missing** if neither is available.
+- **Structural shell: Approved** by default. Switch to **Unreviewed** if any of the following holds: (a) the user did not attach a Step-2 plan and there is no record in the conversation that the plan was reviewed; (b) Pass 1 detects ≥ 2 `PLAN-MISMATCH` items (new chapters, dropped sections, edited question set); (c) the document is dominated by prose blocks and LaTeX, suggesting the student skipped Step 2 and went straight to Step 6 under question headers.
+
+If the structural shell is **Unreviewed**, add a one-line warning paragraph immediately under the banner:
+
+> The structural shell does not appear to have been independently reviewed at Step 2. Re-run `list-of-questions` on the plan before trusting the content review below; any structural change will invalidate part of the answer-level feedback.
+
+Then proceed with Pass 1 normally. Do not short-circuit the rest of the report.
 
 ### Pass 1 — Plan consistency
 
@@ -86,6 +108,7 @@ Walk every answer again, this time for meaning:
 4. **Figure references.** If the Step-2 plan placeholdered a figure in this subsection, the answer should reference the figure (e.g., "See Fig 2.1" or a bullet describing what the figure will show). If no figure cue remains, flag `MISSING-FIGURE-REF`.
 5. **Cross-chapter consistency.** The same claim, result, or definition appearing in two chapters must match. A Ch 1 answer that says "5 speech tasks + 5 music tasks" and a Ch 4 answer that says "9 downstream tasks" is `CONTRADICTION`.
 6. **Upstream vs downstream attribution.** A bullet like "HuBERT achieves strong ASR performance" is `ATTRIBUTION` (borrowing the label from `supervisor-feedback`). HuBERT yields representations; the downstream model does ASR.
+7. **Claim vs planned evidence.** Every result-style bullet must be backed by an experiment or analysis the plan actually runs. Flag `CLAIM-EVIDENCE` when a bullet asserts an outcome (e.g., "improves over baseline X by Y", "is robust to noise", "outperforms ensemble distillation") and no answer in the methodology, setup, or results subsections of the relevant chapter describes the experiment that would measure it. The fix is either to add the missing experimental bullet under the right subsection, or to soften the claim until the planned evidence supports it. This is the most common Step-5 defect after `STAGE-JUMP`; check it on every Ch 1 contribution bullet and every chapter abstract.
 
 Output Pass 3 as `## Content` with annotations.
 
@@ -121,11 +144,12 @@ Do not praise individual answers. If the document is disciplined, say so in one 
 | `MISSING-FIGURE-REF` | Step-2 figure placeholder was not carried into the Step-5 answer |
 | `CONTRADICTION` | Two answers in different chapters contradict each other |
 | `ATTRIBUTION` | Answer conflates upstream model with downstream task performance |
+| `CLAIM-EVIDENCE` | Result-style bullet asserts an outcome the plan does not actually run an experiment to measure |
 
 Severity conventions (same as other skills):
 
-- **MUST-FIX** — blocks progression to Step 6: `PLAN-MISMATCH`, `MISSING-ANSWER`, `MISSING-QUESTION`, `OFF-TOPIC`, `CONTRADICTION`, `STAGE-JUMP` (full-scale prose + LaTeX).
-- **SHOULD-FIX** — weakens the artefact but does not block it: `VERBOSE-ANSWER`, `PROSE-LEAK`, `NUM-EARLY`, `OVERCLAIM-EARLY`, `REDUNDANT-ANSWER`, `ATTRIBUTION`.
+- **MUST-FIX** — blocks progression to Step 6: `PLAN-MISMATCH`, `MISSING-ANSWER`, `MISSING-QUESTION`, `OFF-TOPIC`, `CONTRADICTION`, `STAGE-JUMP` (full-scale prose + LaTeX), `CLAIM-EVIDENCE` when the unsupported claim is in §1.2 contributions or a chapter abstract.
+- **SHOULD-FIX** — weakens the artefact but does not block it: `VERBOSE-ANSWER`, `PROSE-LEAK`, `NUM-EARLY`, `OVERCLAIM-EARLY`, `REDUNDANT-ANSWER`, `ATTRIBUTION`, `CLAIM-EVIDENCE` for non-contribution bullets.
 - **MINOR** — stylistic: `VOICE-LEAK`, bullet-length nitpicks, one missing figure reference.
 
 ---
@@ -289,6 +313,20 @@ objective.
      competitive word error rates on SUPERB.
 ```
 
+### Example 12 — Claim vs planned evidence
+
+```
+[§1.2.1 contributions] CLAIM-EVIDENCE (MUST-FIX):
+"- Correlation-based distillation outperforms ensemble distillation under
+  noise."
+→ Comment: Ch 3 plans only a comparison against the standard distillation
+  baseline (§3.5.1) and against Robust DistilHuBERT (§3.5.2). No ensemble
+  distillation experiment is planned in Ch 3 or Ch 4.
+→ Fix: either soften to "improves over the standard noise-robust distillation
+  baseline" (matches §3.5.2), or add a §3.5.3 bullet that runs the ensemble
+  distillation comparison.
+```
+
 ---
 
 ## 6. Tone Guidance
@@ -301,7 +339,17 @@ Match ES's fast-scan register:
 - Suggest a fix in bullet form, not prose.
 - If the fix is one word (e.g. "novel" → "new"), just give the word.
 
-Do not praise individual answers. Do not explain the six-step method back to the student. Do not restate academic-writing rules in the comment — cite the label and, if helpful, point to `academic-writing §N.M`.
+Do not praise individual answers. Do not explain the six-step method back to the student. Do not restate academic-writing rules in the comment; cite the label and, if helpful, point to `academic-writing §N.M`.
+
+**Report-length cap.** A point-form review is shorter than a list-of-questions or supervisor-feedback review. Keep the whole report tight:
+
+- One annotation per issue. If two labels apply to the same bullet, pick the more severe; mention the second in one parenthetical phrase.
+- Do not introduce a section if it would be empty. If Pass 2 finds no answer-discipline issues, write "Pass 2: clean." in one line and move on. Same for Pass 3.
+- The verdict is 3 to 5 sentences. Hard cap.
+- No prose paragraphs anywhere outside the verdict and the post-banner warning. Everything else is a bullet or a code block.
+- Do not repeat in the verdict what the per-pass annotations already said. The verdict points at the headline issue and the next action.
+
+If the document is essentially clean (≤ 3 SHOULD-FIX, 0 MUST-FIX), the entire report should fit on one screen.
 
 ---
 

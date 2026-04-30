@@ -190,10 +190,19 @@ Note the structure: factual observation first, then hedged causes numbered expli
 
 ### 2.3 Numbers in introductory chapters
 
-Do not include exact percentages, parameter counts, or specific numerical results in the Introduction or Abstract. Use qualitative descriptions and save precise numbers for experimental chapters where tables support them.
+The default in this repo's supervisor calibration is the opposite of the conservative style guide: **the abstract and the Chapter 1 contribution subsections (§1.2.x) must include quantitative results**, because Prof. Chng will explicitly ask for them when they are missing ("Conclusions?? Performance??", "Add some numbers of performance, to improve by how much, is it sota? etc.", "% over what corpus using what methods over what competitive methods missing"). When you write or revise these locations, include four pieces per claim:
 
-**Bad:** `reduced by 70%`, `approximately 30% less GPU memory`
-**Good:** `significantly reduced`, `reduced GPU memory requirements`
+1. The magnitude of improvement (absolute points or percent of baseline).
+2. The baseline or competing method being compared against.
+3. The corpus, benchmark, or noise condition.
+4. The specific tasks named individually rather than aggregated as a domain ("ASR, KS, IC, ER, SID", not "five speech tasks").
+
+**Bad (qualitative only):** `improves speech task performance under both clean and noisy conditions`
+**Good (with the four pieces):** `improves over the standard distillation baseline on the four SUPERB speech tasks under CHiME-3 noisy conditions, with intent classification gaining 4.77 accuracy points`
+
+**Where the old "no numbers" rule still applies:** The §1.1 motivation prose (problem landscape, domain context) still avoids numerical clutter; numbers live in §1.2 contribution paragraphs and the abstract, not in the motivation. The distinction is by paragraph role, not by chapter. Do not seed §1.1 with parameter counts or percentages from the experimental chapters.
+
+**If the student has not yet measured the numbers:** flag the gap with `MISSING-NUMBERS` rather than inventing a magnitude. Suggest the structure ("X points on task T vs baseline B under corpus C") and let the student fill in the values from their tables.
 
 ### 2.4 Attribution of downstream performance
 
@@ -210,15 +219,16 @@ The upstream SSL model produces representations. The downstream model performs t
 
 An introduction chapter has three jobs: motivate, state contributions, and outline organisation. It should not review the literature or explain mechanisms in detail.
 
-**Section 1.1 (Motivation):** State the problem landscape. Name limitations and gaps. Do not describe solutions or cite methods in detail.
+**Section 1.1 (Motivation):** State the problem landscape. Name limitations and gaps. Do not describe solutions or cite methods in detail. Open Chapter 1 with a high-level visual summary of the broad framework (e.g. SSL): one figure that labels input modality, architecture family, pre-training objective, whether the produced representation is continuous, and how it connects to downstream tasks. If a stronger version of this figure already lives in the literature review, promote (or duplicate) it into Section 1.1 rather than leave the introduction prose-only.
 
 **Section 1.2 (Contributions):** For each contribution, follow this template:
 1. One sentence naming the problem addressed (without re-explaining it if Section 1.1 already did).
 2. One sentence stating the key idea.
 3. One sentence stating the key property or advantage.
-4. One sentence summarising the result or outcome.
+4. One sentence describing the evaluation scope (tasks, corpora, conditions). Name the tasks individually rather than aggregated as a domain ("ASR, KS, IC, ER, SID", not "five speech tasks").
+5. One sentence with the quantitative outcome: name the magnitude of improvement, the baseline or competing method, and at least one representative task. Pattern: "Method M improves over baseline B on task T by X points / X% under condition C." If two outcomes matter (e.g. clean and noisy), give both.
 
-Do not describe internal mechanisms such as specific loss terms, matrix operations, or architectural details. These belong in the methodology chapters.
+Steps 4 and 5 may merge into one sentence when the prose flows naturally; both pieces of information must be present. Do not describe internal mechanisms such as specific loss terms, matrix operations, or architectural details. These belong in the methodology chapters.
 
 **Section 1.3 (Organisation):** Brief. Two to three sentences per chapter. Do not restate the unifying theme if it was already introduced.
 
@@ -257,9 +267,15 @@ Replace "this", "they", "it" with the specific noun when the antecedent is uncle
 **Bad:** `They additionally show that such discrete labels...`
 **Good:** `The authors of [citation] additionally show that such discrete labels...`
 
-### 4.3 Single-sentence paragraphs
+### 4.3 Paragraph cohesion
 
-Every paragraph has at least two sentences. If it cannot be expanded, merge it with an adjacent paragraph.
+Two symmetric rules govern paragraph length:
+
+1. **Single-sentence paragraphs.** Every paragraph has at least two sentences. If it cannot be expanded, merge it with an adjacent paragraph.
+
+2. **Over-fragmentation.** Conversely, do not break a single logical movement into two consecutive paragraphs. Prof. Chng's verbatim phrasing on this is: *"Join the text. Your paragraph breaks too finely. Same idea can be merged!"* When two consecutive paragraphs share the same grammatical subject (or refer to it by pronoun) and the second opens with "Despite", "However", "Although", or "Nonetheless" referring back to the first, merge them. Drop any meta-sentence that only restates intent ("This thesis identifies three key limitations...") if the next paragraph already enumerates them.
+
+Counter-rule: if the second paragraph introduces a new subject, a new section's claim, or a list of items that justify a separate paragraph for visual scanning, leave the break. Merging is the default only when the logical movement is continuous.
 
 ### 4.4 Terminological precision
 
@@ -336,10 +352,12 @@ Run through these checks before sending any chapter:
 - [ ] Verify every equation has a preceding sentence.
 - [ ] Check for ambiguous "this", "they", "it". Replace with specific nouns.
 - [ ] Check for single-sentence paragraphs. Merge or expand.
+- [ ] Check for over-fragmented paragraphs: same subject, contrastive opener ("Despite", "However"), continuous logical flow. Merge them.
 - [ ] Verify upstream vs downstream attribution is clear.
 - [ ] Remove colons used to introduce clauses.
 - [ ] Remove unnecessary capitalisation of common nouns.
-- [ ] Remove exact numbers from Introduction/Abstract.
+- [ ] In the abstract and §1.2 contribution paragraphs, verify that each result claim names the magnitude, baseline, corpus, and the individual tasks (not aggregated as a domain). Flag missing pieces with `MISSING-NUMBERS`.
+- [ ] In Chapter 1, verify that a high-level visual figure exists near the opening. If only prose is present, flag with `NO-CH1-FIGURE`.
 - [ ] Verify each section opens with context before technical detail.
 - [ ] Check that no idea is stated twice across consecutive paragraphs.
 - [ ] Remove all filler connectives ("Furthermore", "Besides", "Additionally") unless logically necessary.
@@ -352,7 +370,7 @@ Run through these checks before sending any chapter:
 
 ### 8.1 Abstract
 
-Three to four sentences maximum per component: background, problem, method, result. No citations. No acronym definitions beyond the most essential. No numbers unless the paper is purely empirical and the number is the main result.
+Three to four sentences maximum per component: background, problem, method, result. No citations. No acronym definitions beyond the most essential. **Include numbers.** Prof. Chng explicitly asks for them when they are missing: "Add some numbers of performance, to improve by how much, is it sota? etc.", and again "% over what corpus using what methods over what competitive methods missing". For each result claim, include the magnitude (X points or X%), the corpus or benchmark, and the competing method. Name the tasks individually (e.g. "ASR, KS, IC, ER, SID") rather than aggregated as a domain ("five speech tasks"). If a result is genuinely state of the art, say so; if it is competitive but not SOTA, use the word "competitive" with the named comparison method.
 
 ### 8.2 Introduction (Paper)
 

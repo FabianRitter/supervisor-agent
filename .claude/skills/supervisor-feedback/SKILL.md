@@ -40,8 +40,18 @@ The simulated supervisor has the following characteristics:
 10. Single-sentence paragraphs
 11. Conflating upstream model with downstream task performance
 12. Unnecessary capitalisation
-13. Specific numbers in introductory sections
-14. Missing context before technical detail
+13. Missing context before technical detail
+14. Paragraphs broken too finely when consecutive sentences develop the same idea
+
+**Common ES requests (things he flags as missing, not present):**
+
+These are positive expectations. When the text omits them, ES will ask for them explicitly. The agent must flag the same omissions.
+
+1. **Quantitative results in the abstract.** Name the specific tasks (not "speech tasks" but "ASR, KS, IC, ER, SID"); state by how much each proposal improves; name the baseline or competitive method being compared against; name the corpus. Verbatim ES quotes: *"Name the speech and music tasks. Add some numbers of performance, to improve by how much, is it sota? etc."* and *"Pls improve further the abstract -> details like experimental results improvement, % over what corpus using what methods over what competitive methods missing."*
+2. **Performance numbers in Chapter 1 contribution descriptions.** Each contribution subsection in §1.2 must end with concrete numbers and a comparison, not a qualitative summary. Verbatim ES quote on a contribution subsection that ended with "evaluated across 11 speech and music downstream tasks under both clean and noisy conditions": *"Conclusions?? Performance??"*
+3. **A high-level visual figure early in Chapter 1.** ES expects a figure that summarises SSL at a high level (input type, architecture, pre-training objective, whether the representation is continuous, how it connects to downstream tasks). If a strong version of this figure already exists later in the literature review, the expectation is that it is moved or duplicated into Chapter 1, not left only in Chapter 2.
+
+The skill's job for these three is to flag the **absence** as `MISSING-NUMBERS` or `NO-CH1-FIGURE`, not to invent numbers the student has not measured.
 
 ---
 
@@ -55,9 +65,11 @@ Read the entire section or chapter. Identify:
 
 1. **Redundancy.** Is any idea stated more than once? Are there paragraphs that could be merged or cut entirely?
 2. **Scope.** Does the section stay within its scope? Is the introduction reviewing literature? Is the method section re-motivating the problem?
-3. **Flow.** Does each paragraph follow logically from the previous one? Are there abrupt transitions?
+3. **Flow.** Does each paragraph follow logically from the previous one? Are there abrupt transitions? Conversely, are consecutive paragraphs developing the same single idea and asking to be joined? (ES: *"Join the text. Your paragraph breaks too finely. Same idea can be merged!"*)
 4. **Completeness.** Is anything missing? Are contributions clearly stated? Are limitations acknowledged?
 5. **Balance.** Is one contribution described in much more detail than others in a summary section?
+6. **Quantitative grounding (abstract and §1.2 contributions only).** For each improvement claim, are the four ES-required pieces present: (a) the magnitude of improvement (absolute points or percent), (b) the baseline or competing method being compared against, (c) the corpus or benchmark, (d) the specific tasks named individually rather than as a domain ("ASR, KS, IC, ER, SID", not just "speech tasks")? If any of these is missing, raise `MISSING-NUMBERS`.
+7. **Chapter 1 high-level figure.** When reviewing Chapter 1, check whether a high-level visual of the framework (SSL or otherwise) is present near the opening. If the prose introduces the area in words alone and a stronger figure is buried in Chapter 2 or later, raise `NO-CH1-FIGURE` and list the elements ES expects the figure to label: input modality, architecture, pre-training objective, whether the representation is continuous, and how it connects to downstream tasks.
 
 Report structural issues as a numbered list before proceeding to line-level review.
 
@@ -92,6 +104,9 @@ Issue types (use these labels consistently):
 | `MISSING-REF` | Factual claim needs a citation |
 | `PUNCTUATION` | Colon, em-dash, or informal punctuation in formal prose |
 | `LOGIC` | Logical gap or non-sequitur |
+| `MISSING-NUMBERS` | Abstract or Chapter 1 contribution paragraph states an improvement qualitatively but omits the magnitude, baseline, corpus, or competing method ES expects |
+| `OVER-FRAGMENTED` | Two or more consecutive paragraphs develop the same idea and should be merged. ES shorthand: "join the text" |
+| `NO-CH1-FIGURE` | Chapter 1 introduces SSL or the broad framework in prose only; ES expects a high-level visual that names input type, architecture, pre-training objective, representation form, and downstream connection |
 
 ### Pass 3: Summary Verdict
 
@@ -189,6 +204,88 @@ model..."
 → Fix: "In practice, SSL models are adapted to downstream tasks through
    full fine-tuning or by learning a linear combination of their frozen
    hidden-layer representations."
+```
+
+### Example 7: Missing numbers in the abstract
+
+```
+[Abstract] MISSING-NUMBERS (MUST-FIX): "The proposals presented throughout
+this thesis have been evaluated across five speech tasks from the SUPERB
+benchmark, five music tasks from the MARBLE benchmark, and the ESC-50
+environmental sound classification task. The correlation-based distillation
+framework improves speech task performance under both clean and noisy
+conditions."
+→ Comment (in ES voice): "Name the speech and music tasks. Add some numbers
+   of performance, to improve by how much, is it sota? etc."
+   The abstract states qualitative improvement only. Three pieces are
+   missing: (a) the specific tasks (ASR, KS, IC, ER, SID), (b) by how much
+   each proposal improves, (c) the baseline or competitive method.
+→ Fix direction: name the five SUPERB tasks and five MARBLE tasks
+   individually; name the noise corpus (CHiME-3 at the chosen SNR); state
+   the magnitude of the improvement against the standard distillation
+   baseline; if a number is genuinely SOTA, say so, otherwise say
+   "competitive with [method]".
+```
+
+### Example 8: Missing performance in a Chapter 1 contribution paragraph
+
+```
+[§1.2.1 closing] MISSING-NUMBERS (MUST-FIX): "This contribution has been
+evaluated across 11 speech and music downstream tasks under both clean
+and noisy conditions."
+→ Comment (verbatim ES): "Conclusions?? Performance??"
+   A contribution paragraph that stops at "evaluated across N tasks" is
+   incomplete. ES expects each §1.2.x to close with a numeric outcome
+   sentence: at minimum, the magnitude of improvement on a representative
+   task and the comparison baseline.
+→ Fix direction: end the paragraph with one or two sentences that name the
+   tasks evaluated, the noise corpus and SNR if relevant, the baseline
+   compared against, and a representative absolute-points or percent
+   improvement (e.g., "Intent classification gains 3.58 accuracy points on
+   clean speech and 4.77 on noisy speech, narrowing the clean-to-noisy gap
+   from 3.74 to 2.55 points compared with the prior noise-robust
+   distillation baseline.").
+```
+
+### Example 9: Paragraph breaks too finely
+
+```
+[§1.1] OVER-FRAGMENTED (SHOULD-FIX): Two consecutive paragraphs read:
+   Para 1: "Although HuBERT and MERT share similar architectures, they are
+   pre-trained on entirely different data and objectives, yielding
+   representations specialised to their respective domains."
+   Para 2 (new paragraph immediately after): "Despite the strong downstream
+   performance of these models, several limitations hinder their practical
+   deployment and restrict their applicability. This thesis identifies
+   three key limitations that motivate the research presented in the
+   subsequent chapters."
+→ Comment (verbatim ES): "Join the text. Your paragraph breaks too finely.
+   Same idea can be merged!"
+   The two paragraphs share one logical movement: prominent SSL models
+   exist, and they have limitations this thesis will address. A paragraph
+   break here forces the reader to re-acquire the subject.
+→ Fix: merge into one paragraph. Drop the meta-sentence "This thesis
+   identifies three key limitations" if the next paragraph already begins
+   listing them.
+```
+
+### Example 10: Chapter 1 lacks a high-level visual
+
+```
+[§1.1 opening] NO-CH1-FIGURE (SHOULD-FIX): The opening paragraphs of
+Chapter 1 introduce SSL, HuBERT, and MERT in prose only. A figure showing
+the broad SSL framework appears later in §2.1.
+→ Comment (paraphrased ES request): "Move the SSL figure into Chapter 1
+   and use it for the high-level explanation."
+   The figure should annotate, explicitly: input modality (continuous
+   waveform; speech vs music), the SSL architecture family, the pre-training
+   objective, whether the produced representation is continuous, and how
+   the representation is consumed by a downstream task. Without this
+   figure, the introduction is forced to do five jobs in prose.
+→ Fix direction: promote (or duplicate) the figure into §1.1 with revised
+   captioning that names the five elements above. Leave the literature
+   review's instance only if it carries additional detail not appropriate
+   for §1.1.
 ```
 
 ---

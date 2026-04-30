@@ -155,6 +155,74 @@ contributions of this thesis..." followed by a section-by-section summary.
   trained models to be combined."
 ```
 
+### Example A8: Abstract names domains in aggregate; no individual tasks; no numbers
+
+```
+[ES | April 2026] MISSING-NUMBERS (MUST-FIX): The abstract read:
+  "The proposals presented throughout this thesis have been evaluated across
+   five speech tasks from the SUPERB benchmark, five music tasks from the
+   MARBLE benchmark, and the ESC-50 environmental sound classification task.
+   The correlation-based distillation framework improves speech task
+   performance under both clean and noisy conditions. The task arithmetic
+   approach achieves competitive performance with ensemble distillation
+   while providing post-hoc control over domain emphasis. The
+   correlation-permutation framework improves over naive model merging as
+   well as task-arithmetic without requiring retraining or shared
+   initialisation."
+
+→ Supervisor comment (verbatim):
+  "Name the speech and music tasks. Add some numbers of performance, to
+   improve by how much, is it sota? etc."
+
+→ Interpretation: ES expects an abstract to name the specific tasks (not
+  "five speech tasks" but "ASR, KS, IC, ER, SID") and to attach quantitative
+  outcomes to every improvement claim. A purely qualitative abstract does
+  not satisfy his bar even when the prose is otherwise tight. This is the
+  reverse of the more common style guide that tells students to keep
+  numbers out of the abstract; ES specifically asks for them.
+
+→ Fix (as applied by the author):
+  "Evaluation spans five SUPERB speech tasks (ASR, KS, IC, ER, SID), five
+   MARBLE music tasks (SingerID, VocID, InstCls, GenreID, PitchID), and
+   ESC-50 environmental sound classification. ... The correlation-based
+   distillation framework improves over the standard distillation baseline
+   on the SUPERB speech tasks under both clean and CHiME-3 noisy
+   conditions. ..."
+
+→ Note: Even after this revision the author chose not to add numeric
+  magnitudes, which ES then asked for again (see Example A9). The agent
+  should keep flagging the absence of numbers until they are added, not
+  stop at task naming alone.
+```
+
+### Example A9: Abstract still lacks % improvement, corpus, and competing-method comparison
+
+```
+[ES | April 2026] MISSING-NUMBERS (MUST-FIX): A second pass over the
+  improved abstract still lacked numeric magnitudes and explicit comparisons.
+
+→ Supervisor comment (verbatim):
+  "Pls improve further the abstract -> details like experimental results
+   improvement, % over what corpus using what methods over what competitive
+   methods missing."
+
+→ Interpretation: ES decomposes the missing information into four pieces
+  the abstract must contain: (a) experimental results improvement, (b) %
+  magnitude, (c) over what corpus, (d) over what competitive methods. All
+  four must be present per claim. Naming the tasks alone is not enough.
+
+→ Fix direction: For each contribution claim in the abstract, add a clause
+  of the form "improves by X% / X points on [corpus or task] over
+  [competitive baseline]". Use absolute points where percentages would be
+  misleading (e.g. accuracy on a single task) and percent-of-baseline for
+  WER-style metrics.
+
+→ Tone calibration: ES uses arrows and abbreviated sentences ("Pls", "->",
+  trailing fragment). The agent's MISSING-NUMBERS comments may emulate this
+  brevity for structural items: "Add % improvement -> over what corpus, vs
+  which method?"
+```
+
 ---
 
 ## Category B: Research Question Framing
@@ -447,6 +515,130 @@ Note that I do not have direct written quotes on equation-introduction style fro
 → Fix direction: Reduce Section 3.2 to one paragraph that references the
   relevant subsection of Chapter 2 and introduces only the specific prior
   works that are directly compared against in Chapter 3.
+```
+
+### Example D5: Chapter 1 introduces SSL in prose only; high-level figure missing
+
+```
+[ES | April 2026] NO-CH1-FIGURE (SHOULD-FIX): Section 1.1 of Chapter 1
+  introduced HuBERT, MERT, and the SSL framework using prose paragraphs
+  alone. A diagram covering the same material existed in Chapter 2 (the
+  literature review) but not in the introduction.
+
+→ Supervisor comment (paraphrased from the meeting):
+  ES asked for a high-level visual explanation of SSL to be moved into
+  Chapter 1. The figure must clarify, on one page: the input modality
+  (continuous waveform; speech, music, or environmental sound), the SSL
+  architecture family, the pre-training objective, whether the produced
+  representation is continuous, and how the representation connects to
+  downstream tasks.
+
+→ Interpretation: An introduction that defines SSL only in prose forces
+  five definitional jobs into the same paragraph. A figure separates the
+  conceptual layer from the literature-review-level detail. The figure
+  belongs in Chapter 1 even at the cost of duplicating content already
+  shown in Chapter 2; if duplication is undesirable, the Chapter 2 instance
+  should be removed or specialised.
+
+→ Fix (as applied): The author improved the existing Chapter 2 figure and
+  promoted it to Chapter 1, keeping the Chapter 2 version only where it
+  carries detail not appropriate for an introduction.
+```
+
+---
+
+## Category E: Chapter 1 Contribution Subsections
+
+### Example E1: Contribution paragraph closes without performance numbers
+
+```
+[ES | April 2026] MISSING-NUMBERS (MUST-FIX): The §1.2.1 contribution
+  paragraph for the correlation-based distillation framework ended with:
+  "This contribution has been evaluated across 11 speech and music
+  downstream tasks under both clean and noisy conditions."
+
+→ Supervisor comment (verbatim): "Conclusions?? Performance??"
+
+→ Interpretation: A contribution paragraph in Chapter 1 must close with a
+  numeric outcome sentence. ES considers "evaluated across N tasks" to be
+  scope information, not a result. A concluding result sentence must name
+  the magnitude of improvement, the baseline compared against, and ideally
+  one representative task with absolute numbers. Without this, the
+  contribution is unverified at the introduction level.
+
+→ Fix (as applied):
+  "The framework is evaluated across nine downstream tasks spanning speech,
+   music, and environmental sound under clean and noisy (CHiME-3, 10 dB
+   SNR) conditions. The proposed loss improves over the standard
+   noise-robust distillation baseline on all four SUPERB speech tasks.
+   Intent classification, for instance, gains 3.58 accuracy points on
+   clean speech and 4.77 on noisy speech, narrowing the clean-to-noisy
+   degradation gap on this task from 3.74 to 2.55 points compared to the
+   previous noise-robust distillation method."
+
+→ Apply the same closure to every §1.2.x: each contribution must end with
+  a sentence of the form "Method M gains X points on task T compared with
+  baseline B under condition C". One representative task is enough; the
+  full per-task table belongs in the contribution chapter.
+
+→ Note for the agent: this rule resolves an apparent conflict with the
+  older "no numbers in the introduction" guidance. ES wants numbers in
+  §1.2 contribution paragraphs and in the abstract. He does not want
+  numbers spread through §1.1 motivation prose; that is where the older
+  guidance still applies. The distinction is by paragraph role, not by
+  chapter.
+```
+
+---
+
+## Category F: Paragraph Cohesion and Flow
+
+### Example F1: Paragraph break splits a single logical movement
+
+```
+[ES | April 2026] OVER-FRAGMENTED (SHOULD-FIX): Section 1.1 closed one
+  paragraph with the sentence "...yielding representations specialised to
+  their respective domains." and immediately opened a new paragraph:
+  "Despite the strong downstream performance of these models, several
+  limitations hinder their practical deployment and restrict their
+  applicability. This thesis identifies three key limitations that motivate
+  the research presented in the subsequent chapters."
+
+→ Supervisor comment (verbatim):
+  "Join the text. Your paragraph breaks too finely. Same idea can be
+   merged!"
+
+→ Interpretation: ES reads the two paragraphs as one logical movement:
+  prominent SSL models exist; they have limitations this thesis addresses.
+  A paragraph break here forces the reader to re-acquire the subject and
+  signals a topic shift that does not actually occur. Drop the meta-sentence
+  "This thesis identifies three key limitations..." if the next section
+  immediately enumerates them; it is restating intent rather than carrying
+  new information.
+
+→ Fix (as applied):
+  "The progress of SSL in audio has produced several prominent models. For
+   speech, HuBERT representations perform competitively on the SUPERB
+   benchmark. For music, MERT adopts a similar architecture but uses
+   music-specific acoustic features and pre-training data, with comparable
+   success on the MARBLE benchmark. Although architecturally similar, the
+   two models are pre-trained on different data and objectives, yielding
+   representations specialised to their respective domains. Despite their
+   strong downstream performance, several limitations hinder their
+   practical deployment. This thesis identifies three such limitations,
+   which motivate the research presented in the subsequent chapters."
+
+→ Heuristic for the agent: If two consecutive paragraphs share the same
+  grammatical subject (or refer to it by pronoun), and the second paragraph
+  opens with "Despite", "However", "Although", "Nonetheless", or a similar
+  contrast connective referring back to the first, consider OVER-FRAGMENTED
+  before suggesting any other restructuring. The default fix is to merge,
+  not to add a transition sentence.
+
+→ Counter-heuristic (do not over-merge): If the second paragraph introduces
+  a new subject, a new section's claim, or a list of items that justify a
+  separate paragraph for visual scanning, leave the break. OVER-FRAGMENTED
+  is for repeated subject and continuous logical flow only.
 ```
 
 ---

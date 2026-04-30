@@ -34,7 +34,7 @@ The guiding principle, in the supervisor's own words: **"The idea is to present 
 
 ## 2. Review Procedure
 
-A list-of-questions review begins with a document-scale classification, then runs four passes and a verdict. Always produce the classification at the top of the review and all five passes in order. Do not interleave passes.
+A list-of-questions review begins with two short pre-passes (scale, then maturity), then runs a tier-conditional set of passes, then a verdict. The maturity tier decides which of the four numbered passes are produced and at what depth. The intent is to spare the student a 2,000-line review when the document has structural issues that would invalidate most of the line-level feedback in the next revision. Always produce the two banners at the top of the review in the order shown below. Do not interleave passes.
 
 ### Pre-pass — Classify the document by scale
 
@@ -64,7 +64,57 @@ Before Pass 1, read the total declared page count and count the contribution cha
 
 **User override** takes precedence over the heuristic. If the user says "this is a QE" or "this is a PhD plan", use that classification.
 
+### Pre-pass B — Maturity classification (decides which passes run and at what depth)
+
+After the scale classification, run a binary maturity check before Pass 1. The maturity tier decides which passes run and how deep each goes. Failing a check does not produce an annotation by itself; the failed-check codes are reported in the maturity banner and the corresponding issues are produced inside Pass 1 at full detail.
+
+**Binary checks (each is a yes/no):**
+
+| # | Check | Description |
+|---|---|---|
+| C1 | Page budgets present | Every chapter heading carries a `[N pages]` (or equivalent) annotation |
+| C2 | Page math sums | Subsection page totals sum to chapter totals; chapter totals sum to declared thesis total |
+| C3 | Page balance | Ch 2 vs contribution chapter(s) within the scale-specific tolerance (PhD: ±10 p; QE/master's: ±5 p) |
+| C4 | Mapping explicit | Ch 2 opening or subsection codas state which contribution chapter each lit theme motivates |
+| C5 | Gap placement | Gaps embedded in (or adjacent to) the subsection that exposes them, not collected in a single terminal section at the end of Ch 2 |
+| C6 | No duplicate Related Work | No contribution chapter contains its own Related Work that re-reviews Ch 2 |
+| C7 | Bullets are questions | At least 80 % of bullets end in `?` and ask something rather than assert |
+| C8 | Pyramid opener | The first bullet of each chapter's first subsection asks broad what/why before diving into a mechanism |
+| C9 | Ch 2 ordering | Ch 2 subsection order mirrors the contribution-chapter order |
+| C10 | Summary handoff | Every contribution chapter ends with a summary bullet that hands off to the next chapter |
+
+**C1–C7 are blocking checks.** Failing them invalidates most of the line-level work the student would do in the next round, so the review should not spend a thousand words polishing bullets that are about to be deleted or reframed. **C8–C10 are shape checks.** Useful, but not blocking.
+
+**Tier mapping:**
+
+| Tier | Trigger | What is produced |
+|---|---|---|
+| **R (Refactor)** | ≥ 3 blocking checks failed, **or** ≥ 5 total checks failed | Banners + Pass 1 capped at 8 items (MUST-FIX and the worst SHOULD-FIX only; no MINOR) + Pass 5 verdict. **Skip Pass 2, Pass 3, Pass 4.** |
+| **S (Structural revision)** | 1–2 blocking checks failed, **or** 3–4 total checks failed | Banners + full Pass 1 + Pass 2 (chapter-level notes only, no per-bullet annotations underneath each chapter) + Pass 3 capped at the **top 5** bullet-level issues ranked by severity then structural impact + Pass 4 capped at 3 figure suggestions + Pass 5 verdict. |
+| **P (Polish)** | 0 blocking checks failed **and** ≤ 2 shape checks failed | Banners + all four numbered passes uncapped + Pass 5 verdict. |
+
+**Banner format.** Output exactly this block immediately under the report title, before Pass 1. Do not introduce em-dashes anywhere in the banner; use colons (project-wide rule):
+
+```
+**Scale:** [PhD thesis | QE proposal | Master's plan | Ambiguous]
+**Maturity:** TIER [R | S | P]: [Refactor required | Structural revision needed | Polish stage]
+**Failed checks:** [comma-separated codes from C1 to C10, e.g. "C1, C5, C6"; "none" if all passed]
+**What this report contains:** [one short sentence naming which passes were run and which were skipped]
+```
+
+Follow the banner with one paragraph (three to four sentences) explaining the tier to the student. The phrasing depends on the tier:
+
+- **Tier R:** State plainly that line-level and figure feedback has been deliberately omitted because the structural fixes will invalidate most of it. List the failed-check codes by name. Tell the student that **at least one more revision round at Step 2 is expected** before moving to Step 3, and that the next review will go deeper once the structural items are resolved.
+- **Tier S:** State that bullet-level coverage has been narrowed to the worst 5 offenders for the same reason, and that the figure suggestions are limited. Tell the student that **another Step 2 revision round is expected** after the structural fixes, and that the next review will produce a full bullet-level pass.
+- **Tier P:** State that the document is at polish stage, the review is comprehensive, and after applying these notes the plan is ready for Step 3.
+
+**Override rule.** If the user explicitly says "give me the full review anyway" or "ignore the maturity gate", escalate to Tier P output regardless of failed checks. Keep the banner unchanged so the student still sees the maturity classification, but produce uncapped passes.
+
+**Sanity rule.** A Tier R report should fit on one screen. If a Tier R Pass 1 list exceeds 8 items, drop the lowest-severity items rather than reorganise them; the point of Tier R is brevity.
+
 ### Pass 1 — Structural (chapter-level)
+
+**Always runs.** Tier R caps the output at 8 items (MUST-FIX and the worst SHOULD-FIX only; no MINOR). Tier S and Tier P are uncapped.
 
 Read the full plan once and answer the following before writing any annotations:
 
@@ -97,6 +147,8 @@ Output Pass 1 as a numbered list under `## Structural Issues`. One line per issu
 
 ### Pass 2 — Section-by-section
 
+**Skip entirely under Tier R.** Under Tier S, produce only the chapter-level notes (one short paragraph per chapter) and omit the per-bullet annotations underneath. Under Tier P, run as written.
+
 Walk each chapter in order. For each section, check:
 
 1. **Pyramid (opening question).** Does the first bullet ask a **what/why/history** question before a **how** question? If the first bullet is already mechanistic, flag `PYRAMID`.
@@ -110,6 +162,8 @@ Output Pass 2 as `## Section-by-Section` with a subsection per chapter heading, 
 Do **not** flag missing figure placeholders here. Figures are handled in Pass 4.
 
 ### Pass 3 — Bullet-level
+
+**Skip entirely under Tier R.** Under Tier S, produce only the **top 5** bullet-level annotations, ranked first by severity (MUST-FIX > SHOULD-FIX > MINOR), then by structural impact (issues that propagate to multiple downstream chapters outrank locally contained ones). Tier P uncapped.
 
 Walk every bullet. For each bullet, check:
 
@@ -128,6 +182,8 @@ Format bullet-level annotations the same way as `supervisor-feedback`:
 ```
 
 ### Pass 4 — Figure suggestions (constructive)
+
+**Skip entirely under Tier R.** Under Tier S, cap at 3 suggestions (the highest-leverage slots only). Tier P uses the standard one-figure-per-5-pages cap.
 
 This pass is not a defect check. The aim is to propose, based on the sections the student has already chosen, specific places where a figure would help the narrative. Treat this pass as a short advisory block the student can accept, modify, or ignore.
 
@@ -155,14 +211,20 @@ Output this as `## Figure Suggestions` in the review. Make clear in the opening 
 
 ### Pass 5 — Summary verdict
 
-Three to five sentences. Cover:
+**Always runs.** Open the verdict by re-stating the maturity tier in one sentence so the student does not have to scroll back to the top. Then three to five sentences covering:
 
 1. What the plan is ready for (e.g., Step 3 figures, or still needs a revision round).
 2. The single biggest structural problem.
-3. Page delta vs target and where to cut/grow.
+3. Page delta vs target and where to cut or grow.
 4. Whether another iteration at Step 2 is needed before moving on.
 
-Do not praise individual questions. If the overall shape is correct, say so in one sentence.
+The wording must align with the tier:
+
+- **Tier R verdict:** "This is a Tier R review; further revision at Step 2 is needed before line-level feedback is worth producing." Name the failed checks. State that the next review will go deeper once the listed structural items are resolved. Do not estimate readiness for Step 3.
+- **Tier S verdict:** "This is a Tier S review; another Step 2 iteration is expected after the structural fixes." Name the most consequential structural issue. State that the bullet-level coverage was deliberately narrowed and that the next pass will be comprehensive.
+- **Tier P verdict:** State that the plan is ready for Step 3 once the polish-level notes are applied, or after one short revision if minor items remain.
+
+Do not praise individual questions. If the overall shape is correct (Tier P only), say so in one sentence.
 
 ---
 
@@ -372,6 +434,42 @@ Ch 5.
 → Fix: Add bullet "What is the key limitation of task arithmetic (shared
   initialisation) that motivates the training-free merging approach of Ch 5?"
 ```
+
+### Example 11 — Full Tier R report shape (worked)
+
+This is what a Tier R report looks like end to end. Use it as a length anchor: a Tier R report should be roughly this size, not three times longer.
+
+```
+# Writing-Plan Review
+
+**Scale:** PhD thesis
+**Maturity:** TIER R: Refactor required
+**Failed checks:** C1, C2, C4, C5, C6
+**What this report contains:** Maturity banner, structural Pass 1 (8 items), and verdict. Pass 2 (section-by-section), Pass 3 (bullet-level), and Pass 4 (figure suggestions) were deliberately skipped.
+
+This plan needs a structural revision before line-level critique is worth producing. Five blocking checks failed: page budgets are missing on three chapters (C1), Ch 3 page math does not sum (C2), Ch 2 does not state which contribution chapter each subsection motivates (C4), gaps are collected in a terminal §2.5 (C5), and Ch 3 has its own Related Work that re-reviews Ch 2 (C6). Fix the eight items below and resubmit; expect at least one more revision round at Step 2 before moving to Step 3. The next review will produce full per-chapter and per-bullet feedback once the structural items are resolved.
+
+## Structural Issues
+
+1. [MUST-FIX] Page budgets: Ch 1, Ch 4, Ch 5 carry no `[N pages]` annotation. Add a budget per chapter and a total at the top.
+2. [MUST-FIX] Page math: Ch 3 subsections sum to 25 p, but Ch 3 is declared at 27 p.
+3. [MUST-FIX] Mapping: the Ch 2 abstract names §2.1–§2.4 but does not state which contribution chapter each motivates. Add the mapping in the abstract.
+4. [MUST-FIX] Gap placement: §2.5 "Research Gaps" collects all three gaps at the end of Ch 2. Embed each gap in its lit subsection, or split into topic-adjacent gap subsections.
+5. [MUST-FIX] Duplicate lit: §3.2 "Related Work" repeats material from §2.3. Cut to one paragraph that cross-references §2.3.
+6. [SHOULD-FIX] Balance: Ch 2 = 22 p, Ch 3 = 35 p. Rebalance Ch 2 to ~28–30 p.
+7. [SHOULD-FIX] Ch 2 ordering: §2.1, §2.2, §2.3 review themes in order distillation, merging, SSL, but contribution chapters are Ch 3 (distillation), Ch 4 (task arithmetic), Ch 5 (permutation merging). Reorder §2.x to mirror the contribution sequence.
+8. [SHOULD-FIX] Summary handoff: Ch 4 ends with §4.7 "Summary" but no bullet names the limitation that motivates Ch 5.
+
+## Summary Verdict
+
+This is a Tier R review; further revision at Step 2 is needed before line-level feedback is worth producing. The single biggest issue is gap placement (item 4): once gaps are repositioned next to the literature that exposes them, several downstream items (mapping, Ch 2 ordering) become much easier to fix. Total declared pages cannot be confirmed because three chapter budgets are missing; resolve item 1 first so the next review can verify the page-balance arithmetic. Resubmit after addressing items 1 to 8, and the next review will run all four numbered passes at full depth.
+```
+
+Three properties of the Tier R example to preserve in real output:
+
+1. **Banner first, paragraph explanation second, list third, verdict last.** No section-by-section block, no bullet-level annotations.
+2. **The structural list is short (≤ 8) and prioritised by severity.** No MINOR items.
+3. **The verdict re-states the tier and the next-step expectation.** The student must not have to guess whether another iteration is needed.
 
 ---
 
