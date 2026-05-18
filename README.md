@@ -8,25 +8,62 @@ six-step thesis writing method taught by Prof. Chng Eng Siong (NTU).
 
 ---
 
+## Important: scope and responsible use
+
+This repository was created to **automate the revision and polishing aspect of
+PhD thesis writing**. It is not intended for writing a thesis from scratch. The
+agent reviews, critiques, and suggests improvements to drafts the student has
+already written. The intellectual contribution, argumentation, and original
+content must come from the student.
+
+All NTU students and researchers using this tool must follow the university's
+guidelines on generative AI in research:
+**<https://www.ntu.edu.sg/research/resources/use-of-gai-in-research>**
+
+Key points from that policy that apply directly to this tool:
+
+- **Disclosure is mandatory.** Any use of generative AI beyond basic
+  spelling/grammar correction must be declared in the Statement of Originality.
+  State the tool name, version, purpose, and extent of involvement.
+- **Authorship remains with the student.** Generative AI cannot be listed as an
+  author, PI, or collaborator. The student is fully responsible for the content
+  of their thesis, including any text revised with AI assistance.
+- **Verify everything independently.** The agent's suggestions may be inaccurate,
+  biased, or incomplete. Students must check every revision against the source
+  material and their own understanding.
+- **Do not upload confidential data.** Do not feed unpublished experimental
+  results, personal data, or restricted datasets into external AI platforms
+  unless you have confirmed compliance with NTU's data privacy requirements.
+- **Stricter rules prevail.** If your funding body, journal, or examination
+  committee imposes tighter restrictions on AI use than NTU's policy, follow
+  those instead.
+
+The agent is calibrated on the author's (Fabian Ritter Gutierrez) own real PhD
+thesis revisions and supervisor feedback. It reflects one supervisor's style and
+one student's writing trajectory. Students from other research groups are
+encouraged to contribute their own calibration examples to this repository (see
+[Contributing calibration material](#contributing-calibration-material) below)
+so the agent can learn from a wider range of supervision styles and thesis
+topics.
+
+---
+
 ## Quick start
 
 1. Clone this repository anywhere on your machine:
    ```
    git clone git@github.com:FabianRitter/supervisor-agent.git
    ```
-2. Launch Claude Code **from the cloned repository root** and add the directory
-   that contains your document(s) with `--add-dir`:
+2. Launch Claude Code **from the directory that contains your documents** and
+   point `--add-dir` at the cloned repository:
    ```
-   claude --dangerously-skip-permissions --add-dir /path/to/your/documents
+   claude --dangerously-skip-permissions --add-dir /path/to/this/claude-skills-repository
    ```
    - `--dangerously-skip-permissions` lets the agent run tools without a
      permission prompt for every Read / Bash call during a review.
-   - `--add-dir` grants the agent access to the folder that holds your
-     abstract, writing plan, or chapter drafts. Supply more than one `--add-dir`
-     flag if your documents live in multiple places.
-
-   No `cd` step is required — launching from the cloned repo root is what makes
-   the skills in `.claude/skills/` available to the session.
+   - `--add-dir` grants the agent access to this repository so it can load
+     the skills in `.claude/skills/`. Supply additional `--add-dir` flags if
+     your documents live in multiple places.
 3. Attach or reference the student's document in the prompt. Examples:
    - "Review the abstract in `abstract.md`"
    - "Check my writing plan at `thesis_outline.md`"
@@ -120,9 +157,10 @@ sentence-level checks, formatting conventions, pre-submission checklist.
 ## Example session
 
 ```
-$ claude --dangerously-skip-permissions --add-dir ~/my-thesis
+$ cd ~/my-thesis
+$ claude --dangerously-skip-permissions --add-dir ~/supervisor-agent
 
-> Check the writing plan at ~/my-thesis/thesis_outline.md
+> Check the writing plan at thesis_outline.md
 
 [auto-detects: hierarchy + page budgets + question bullets, no answers → stage 2]
 [loads list-of-questions skill]
@@ -204,6 +242,11 @@ prompting.
 
 ## Contributing calibration material
 
+The agent currently learns from a single student's revision history. To make it
+useful across more research groups and thesis topics, contributions from other
+students are welcome. The more real supervisor feedback the agent can reference,
+the better it generalises.
+
 To improve the agent's fidelity to the supervisor's voice, add dated quotes to
 `.claude/skills/supervisor-feedback/grounded-examples.md` under the appropriate
 category (A: abstracts, B: research questions, C: notation, D: chapter openings
@@ -215,6 +258,11 @@ and literature review). Format per existing entries:
 → Interpretation: what the comment means.
 → Fix: revised text (if applied).
 ```
+
+If you have a full writing-plan or chapter draft with supervisor annotations,
+open a pull request with the material placed in a new folder (e.g.
+`studentN-example-*/`). Anonymise any personal or confidential content before
+submitting.
 
 ---
 
