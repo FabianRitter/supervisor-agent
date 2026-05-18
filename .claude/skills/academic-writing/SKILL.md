@@ -125,9 +125,9 @@ The cross-correlation term aligns the teacher and student feature spaces,
 encouraging the student to reproduce the teacher's representational behaviour.
 ```
 
-### 1.7 No clause-introducing colons
+### 1.7 No clause-introducing colons or clause-joining semicolons
 
-Avoid using colons to introduce explanatory clauses where a full stop or conjunction is more appropriate. Colons are acceptable before lists and before formal definitions.
+Avoid using a colon to introduce an explanatory clause, and avoid a semicolon that merely joins two independent clauses, where a full stop is more appropriate. Prefer two short sentences. Colons are acceptable only before lists and before formal definitions. Semicolons are acceptable only to separate list items that themselves contain commas.
 
 **Bad:**
 ```
@@ -317,9 +317,9 @@ Use British English throughout. Search each chapter for "-ize", "-ization", "-el
 
 Every equation must be preceded by a complete sentence that explains what it computes. The reader must never encounter an equation without knowing its purpose.
 
-### 5.4 Colons in formal prose
+### 5.4 Colons and semicolons in formal prose
 
-Avoid colons to introduce clauses. Use full stops or conjunctions instead. Colons are acceptable before lists or formal definitions.
+Avoid colons to introduce clauses and semicolons to join independent clauses. Use full stops instead. Colons are acceptable before lists or formal definitions. Semicolons are acceptable only to separate list items that themselves contain commas.
 
 ### 5.5 Capitalisation
 
@@ -354,7 +354,7 @@ Run through these checks before sending any chapter:
 - [ ] Check for single-sentence paragraphs. Merge or expand.
 - [ ] Check for over-fragmented paragraphs: same subject, contrastive opener ("Despite", "However"), continuous logical flow. Merge them.
 - [ ] Verify upstream vs downstream attribution is clear.
-- [ ] Remove colons used to introduce clauses.
+- [ ] Remove colons used to introduce clauses and semicolons used to join independent clauses. Split into two sentences.
 - [ ] Remove unnecessary capitalisation of common nouns.
 - [ ] In the abstract and §1.2 contribution paragraphs, verify that each result claim names the magnitude, baseline, corpus, and the individual tasks (not aggregated as a domain). Flag missing pieces with `MISSING-NUMBERS`.
 - [ ] In Chapter 1, verify that a high-level visual figure exists near the opening. If only prose is present, flag with `NO-CH1-FIGURE`.
@@ -440,7 +440,7 @@ The target register is **semi-formal and confident**. Not stiff or impersonal, n
 - Active voice with named subjects for others' work: "DistilHuBERT distils the knowledge of HuBERT into..."
 - Passive voice only for general facts or when the agent is genuinely irrelevant: "The model is initialised by copying the CNN encoder..."
 - Use "e.g." and "i.e." naturally inline: "...general representations, e.g. audio large language models."
-- Use semicolons to join closely related independent clauses rather than starting a new sentence: "...adjusting the emphasis between speech and music requires complete retraining; this limits adaptability."
+- Prefer two short sentences over a semicolon or a clause-introducing colon. Do not join independent clauses with a semicolon where a full stop works. Not "...requires complete retraining; this limits adaptability." but "...requires complete retraining. This limits adaptability." (See 1.7.)
 
 ### 10.2 Paragraph architecture
 
