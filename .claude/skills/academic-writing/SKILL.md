@@ -1,562 +1,88 @@
 ---
 name: academic-writing
-description: "Reference skill that codifies the prose standards enforced across every stage of the Supervisor-Agent workflow (abstract, list-of-questions phrasing, point-form phrasing, full chapter draft). Load whenever the user asks to write, revise, or tighten academic text for a thesis chapter, conference paper, or journal manuscript. Trigger on phrases like 'write a section', 'revise this paragraph', 'tighten the writing', 'make it less verbose', 'check my introduction', 'rewrite for the thesis', 'academic writing', 'paper draft', 'thesis draft', 'revise stage 6', or when the user provides LaTeX source and asks for improvements. Also auto-loaded as a dependency by the supervisor-feedback, list-of-questions, and point-form-answers skills whenever they need to cite a prose rule. OVERRIDES any default tendency toward verbose, hedging, or decorative prose."
+description: "Writing rules for Prof. Chng Eng Siong's PhD students (NTU speech lab), drawn from his dated comments on earlier theses and the revision history of finished ones. Load when writing, revising or tightening a thesis chapter, abstract, conference paper or journal manuscript ('revise this paragraph', 'tighten the writing', 'make it less verbose', 'sounds like AI', 'check my introduction', 'thesis draft', 'revise stage 6'), or when the user gives LaTeX and asks for improvements. Also the rule reference cited by supervisor-feedback, list-of-questions, point-form-answers and feedback-revision. OVERRIDES default tendencies toward verbose, hedging or decorative prose."
 ---
 
-# Academic Writing Skill
+# Academic Writing (Chng lab)
 
-This skill enforces tight, precise academic prose for engineering theses and ML/speech/audio conference papers. It codifies the writing standards derived from real supervisor feedback (Prof. Chng Eng Siong, NTU), reviewer comments, and iterative revision history.
+Paths are relative to this repository's root (three directories above this file). Evidence for every rule, with real before → after text from earlier theses: `lab_thesis/*/supervisor-log.md`. Examples below are neutral placeholders. Structure templates: `lab_thesis/blueprint.md`. Ordinary good practice (complete sentences, acronyms expanded once, symbols defined, "in order to" → "to") is assumed and not restated.
 
-The guiding principle: **say it once, say it precisely, and move on.** Every sentence must earn its place. When the reader already knows something, do not repeat it.
+**Voice.** Match the author's own approved text (their published papers, chapters ES already accepted): person, sentence length, plainness, spelling convention, natural verbs. Do not impose another student's habits or a generic style guide.
 
-This skill also encodes the author's natural writing voice (Section 10). The goal is to produce text that sounds like the author wrote it, not generic academic prose. Follow the error-avoidance rules (Sections 1–9) strictly, but within those constraints, write in the voice described in Section 10.
+## 1. What ES checks on every student
 
----
+1. **Numbers where results are claimed** (abstract, Ch. 1 contribution items, chapter openings and summaries, conclusion): magnitude, baseline named, corpus named, tasks named one by one when the benchmark has tasks. Missing → `MISSING-NUMBERS`; never invent. Motivation prose (Ch. 1 background) stays light on numbers.
+2. **Short and numeric abstract at once**: cut padding to make room.
+3. **Counts agree** across abstract, Ch. 1 and Ch. 2: challenges, research problems, contributions, contribution chapters. ES: "2 directions? 3 chapters?"
+4. **Each contribution ties to its paper and chapter.**
+5. **Literature review:** history and progression first, with a timeline figure; a method-vs-corpus results table per surveyed area, reused in the contribution chapter; recent strong methods included; each gap placed next to the literature that exposes it and mapped to a named chapter. When ES asks for a topic outside the thesis, state the scope and the exclusion explicitly instead of reviewing it.
+6. **Chapter opening = abstract of the chapter**: neither a list of what each section contains nor "too dense with information". Background goes to a Motivation section.
+7. **No second related-work section** in a contribution chapter; at most a short positioning against the works it compares with.
+8. **Figures over prose** for progressions and contrasting cases, including a high-level figure in Ch. 1; the body text walks through each figure's encoding.
+9. **Merge** paragraphs or subsections that develop or re-motivate the same idea ("Join the text").
+10. **Formal titles** (ES on a title starting "In Defence of ...": "a bit loud").
+11. **Not verbose, not AI-sounding** (ES, 16 Oct): §2 and §3.
 
-## 1. Core Prose Rules
+## 2. Prose rules
 
-### 1.1 One idea, one sentence
+- No em or en dash as a parenthetical.
+- Overclaiming: "ensures/guarantees" → "encourages/reduces"; "prove" → "show"; "novel" → "proposed"; "enhancements" → "improvements"; "state-of-the-art" only when the table on the page shows it, otherwise "competitive with [named method]".
+- Assert results, hedge causes. Concede the conditions where the method loses, in the same sentence ("X lowers the error on A and B, although baseline Y remains slightly better on C").
+- Quantify instead of intensify: "a substantially smaller model" → "N% fewer parameters"; "drops significantly" → "rises from A% to B%".
+- Deletion test, sentence by sentence and then clause by clause: delete it; if no fact, number, condition or logical step is lost, leave it deleted. Run it before any rewording.
+- Intensifier test: delete "significantly", "crucial", "explicitly", "effectively", "real-world", "thereby"; if the claim is unchanged, leave it deleted.
+- One hedge at most: "could potentially hinder" → "may hinder", or "hinders" if the result shows it.
+- AI tells: stacked "Moreover/Furthermore/Additionally" openers, "In recent years," openers, "not X, but Y" for effect, "delve", "landscape", "showcase", "promising", "underscore the importance of", "it is worth noting", re-expanding an acronym already defined.
+- Name the mechanism instead of a vague qualifier ("less sensitive to noise": say why); when a constraint is removed, say what that allows.
+- Claim first; citations, cross-references and conditions last.
+- Adapted methods are named as adapted: "this thesis proposes a method that ..." → "this thesis adapts [prior method] \cite{x} to [task], with an emphasis on ...".
+- The system achieves performance, not the representation it consumes; a model is fine-tuned, not its representation.
+- Each cited sentence claims only what that work supports; cite each named model, dataset and benchmark at first mention in every chapter.
+- Each equation follows a sentence saying what it computes; one notation convention (scalars, vectors, matrices, sets) throughout.
+- Sentence case for concept phrases ("Flexible Domain Unification" → "flexible domain unification").
+- Paragraphs have at least two sentences. Merge consecutive paragraphs that share a subject when the second opens with a contrast back to the first ("Despite", "However"); keep the break when the subject or the claim changes.
 
-Each sentence carries exactly one claim or one piece of information. If a sentence has more than two commas, split it.
+## 3. Fix patterns that passed ES's review
 
-**Bad:**
-```
-SSL models exploit structural regularities present in raw waveforms such as
-phonetic patterns, harmonic structures and temporal dependencies as their
-implicit supervision, and such structural dependencies allow learning
-representations without the need of expensive manual annotation.
-```
+Apply in this order: rows 1 to 8 delete, rows 9 to 11 reword. Most of the cut came from deletions.
 
-**Good:**
-```
-SSL models exploit structural regularities in raw waveforms as implicit
-supervision. These regularities include phonetic patterns, harmonic
-structures, and temporal dependencies.
-```
-
-### 1.2 No redundant restatement
-
-Never repeat the same idea across consecutive sentences or across sections. If Section 1.1 already established that distilled models degrade under noise, Section 1.2 must not re-explain why. A brief forward reference suffices.
-
-**Bad (42 words):**
-```
-Existing approaches to improve the noise robustness of distilled models,
-such as Robust DistilHuBERT, augment the distillation training with noisy
-input and adversarial training via noise classifiers to encourage
-noise-invariant representations. These methods have demonstrated a certain
-degree of robustness to in-domain training noise. Nonetheless, these methods
-depend on the teacher model being robust to noise...
-```
-
-**Good (18 words):**
-```
-Existing methods such as Robust DistilHuBERT improve in-domain robustness
-but remain teacher-dependent and do not generalise to unseen noise conditions.
-```
-
-### 1.3 No connective hedging
-
-Remove filler connectives that add no logical content. Cut "Furthermore,", "Besides,", "Additionally,", "It is also worth noting that", "Moreover,", "In addition," unless the sentence genuinely adds a new dimension that requires explicit signposting.
-
-**Bad:**
-```
-Besides, this proposed formulation avoids the need for high-dimensional
-projector layers, incurring in no additional trainable parameters during
-distillation.
-```
-
-**Good:**
-```
-The formulation requires no projector layers and adds no trainable parameters.
-```
-
-**Exception — emphasis connectives with logical weight:** "Notably,", "Crucially,", and "Hence," are acceptable when they mark a genuine logical turning point or highlight a non-obvious implication. Use them sparingly (at most once per subsection) and only when the sentence that follows would lose emphasis without them.
-
-**Acceptable:**
-```
-Crucially, this approach lacks flexibility; adjusting the emphasis between
-speech and music requires complete retraining.
-```
-
-### 1.4 No double em-dashes
-
-Never use em-dashes (---) or en-dashes (--) as parenthetical insertions. Use commas, full stops, or restructure the sentence.
-
-**Bad:**
-```
-The approach --- unlike joint distillation --- avoids loading both teachers.
-```
-
-**Good:**
-```
-Unlike joint distillation, the approach avoids loading both teachers.
-```
-
-### 1.5 Minimal parentheses
-
-Avoid using parentheses to explain a concept inline. If the explanation is necessary, make it a proper clause or sentence. Parentheses are acceptable only for acronym definitions, citations, and short factual asides like parameter counts.
-
-**Bad:**
-```
-The model is teacher-agnostic (meaning the student's noise robustness does
-not depend on whether the teacher itself is robust to noise).
-```
-
-**Good:**
-```
-The model is teacher-agnostic. The student's noise robustness does not
-depend on whether the teacher itself is robust to noise.
-```
-
-### 1.6 Plain sentence structure
-
-Prefer subject-verb-object order. Avoid inverted or nested clause structures that force the reader to hold multiple contexts in memory.
-
-**Bad:**
-```
-By driving the cross-correlation matrix between the teacher and student
-representations towards an identity matrix, the cross-correlation term
-ensures that the student learns the teacher's representational behaviour.
-```
-
-**Good:**
-```
-The cross-correlation term aligns the teacher and student feature spaces,
-encouraging the student to reproduce the teacher's representational behaviour.
-```
-
-### 1.7 No clause-introducing colons or clause-joining semicolons
-
-Avoid using a colon to introduce an explanatory clause, and avoid a semicolon that merely joins two independent clauses, where a full stop is more appropriate. Prefer two short sentences. Colons are acceptable only before lists and before formal definitions. Semicolons are acceptable only to separate list items that themselves contain commas.
-
-**Bad:**
-```
-We observed that SID and PitchID exhibit opposing sensitivities to the
-interpolation weights: configurations that improve one tend to degrade
-the other.
-```
-
-**Good:**
-```
-We observed that SID and PitchID exhibit opposing sensitivities to the
-interpolation weights. Configurations that improve one tend to degrade
-the other.
-```
-
----
-
-## 2. Overclaiming Prevention
-
-### 2.1 Hedge table
-
-Use hedged language unless the claim is directly supported by a theorem or an experimental table on the same page.
-
-| Avoid | Prefer |
+| Pattern | Before → after |
 |---|---|
-| ensures / guarantees | encourages / promotes |
-| the most prominent | a prominent |
-| too large for deployment | difficult to deploy |
-| demand a single model | benefit from a single model |
-| should yield | has the potential to yield |
-| enhancements | improvements |
-| achieves noise robustness | improves noise robustness |
-| novel | new / proposed |
-| state-of-the-art | competitive / strong |
-| optimal | effective / favourable |
-| prove / proof (without formal proof) | demonstrate / show / indicate |
+| 1. Delete restating or announcing sentences | "Each research problem is addressed by one contribution chapter, as discussed below." → deleted |
+| 2. Delete trailing benefit clauses and sentences | "..., thereby improving the model's ability to focus on ..." → "."; "This enhances the model's ability to ..." after a method description → deleted |
+| 3. Delete importance re-assertions | "..., as addressing this issue is crucial for practical deployment." → "."; "..., with an emphasis on X due to its broader impact." → "." |
+| 4. Delete sentences that re-interpret a result just shown | "These findings confirm that step X is beneficial." → deleted; "Since the test set is recorded in the wild, these results reflect how well ..." → deleted |
+| 5. Delete meta-lists before results | "Three points follow from the table. First, ..." → state the results directly |
+| 6. Delete method recaps in the results | A sentence restating how the method or the setup works, already given in the method or setup section → deleted |
+| 7. Delete preambles that restate known facts | "Given that each X is computed independently, if ..." → "If ..."; "Building on the representations described above, the ..." → "The ..." |
+| 8. One pointer per link | Second and later "As discussed in \sref{x}," or "Chapter N addresses this aspect with ..." → deleted |
+| 9. Plain verbs for padded phrases and nominalizations | "can be broadly categorized into" → "fall into"; "The strong performance of X can be attributed in part to Y" → "X performs well because of Y"; "suffer performance degradation" → "degrade"; "aims to develop" → "develops"; "leads to the suppression of" → "suppresses"; "provides a promising means of addressing" → "can address" |
+| 10. Short references to named things | "the [Full Component Name] component of the proposed [M] module" → "this component"; "[full name] ([ACR])" after its first definition → "[ACR]"; "in this thesis" or "throughout the thesis" where the scope is obvious → deleted |
+| 11. Claim first, reference last | "\sref{x} showed that ..." → "..., as reviewed in \sref{x}." |
+| 12. Keep the author's surviving words | Delete, then patch only the dangling antecedent; do not reword the rest |
 
-### 2.2 Hedged causal reasoning
+**Thesis register.** John (2014) writes impersonally (passive, "this chapter"); Hu (2025) writes "we". Pick one and apply it everywhere. Impersonal conversions: "our" → "the proposed"; "We hypothesize" → "This chapter hypothesizes"; "We define $p$ as" → "Let $p$ denote".
 
-When interpreting experimental results, hedge the *cause* of an observed effect. State the observation directly, then frame the explanation as plausible rather than certain.
+## 4. Thesis vs paper
 
-**Pattern:** "[Observation]. Such results may be justified by [reason]." or "[Observation]. This suggests that [interpretation]."
-
-**Bad:**
-```
-Adding more data hurts performance because models trained on larger datasets
-are pushed further apart in the weight space.
-```
-
-**Good:**
-```
-Adding more pre-training data does not consistently improve performance.
-Such results may be justified by two factors. First, models trained on
-larger data may be pushed further apart in the weight space, degrading
-interpolation. Second, the distillation process may rely more on the
-teacher model's representational quality than on data diversity.
-```
-
-Note the structure: factual observation first, then hedged causes numbered explicitly. This is distinct from overclaiming prevention (Section 2.1), which concerns claims about one's own method. Hedged causal reasoning concerns interpretation of why an empirical pattern occurs.
-
-### 2.3 Numbers in introductory chapters
-
-The default in this repo's supervisor calibration is the opposite of the conservative style guide: **the abstract and the Chapter 1 contribution subsections (§1.2.x) must include quantitative results**, because Prof. Chng will explicitly ask for them when they are missing ("Conclusions?? Performance??", "Add some numbers of performance, to improve by how much, is it sota? etc.", "% over what corpus using what methods over what competitive methods missing"). When you write or revise these locations, include four pieces per claim:
-
-1. The magnitude of improvement (absolute points or percent of baseline).
-2. The baseline or competing method being compared against.
-3. The corpus, benchmark, or noise condition.
-4. The specific tasks named individually rather than aggregated as a domain ("ASR, KS, IC, ER, SID", not "five speech tasks").
-
-**Bad (qualitative only):** `improves speech task performance under both clean and noisy conditions`
-**Good (with the four pieces):** `improves over the standard distillation baseline on the four SUPERB speech tasks under CHiME-3 noisy conditions, with intent classification gaining 4.77 accuracy points`
-
-**Where the old "no numbers" rule still applies:** The §1.1 motivation prose (problem landscape, domain context) still avoids numerical clutter; numbers live in §1.2 contribution paragraphs and the abstract, not in the motivation. The distinction is by paragraph role, not by chapter. Do not seed §1.1 with parameter counts or percentages from the experimental chapters.
-
-**If the student has not yet measured the numbers:** flag the gap with `MISSING-NUMBERS` rather than inventing a magnitude. Suggest the structure ("X points on task T vs baseline B under corpus C") and let the student fill in the values from their tables.
-
-### 2.4 Attribution of downstream performance
-
-The upstream SSL model produces representations. The downstream model performs the task. Never conflate the two.
-
-**Bad:** `HuBERT achieves strong ASR performance`
-**Good:** `When paired with a downstream ASR model, HuBERT representations yield strong word error rates`
-
----
-
-## 3. Structural Rules
-
-### 3.1 Introduction chapter structure
-
-An introduction chapter has three jobs: motivate, state contributions, and outline organisation. It should not review the literature or explain mechanisms in detail.
-
-**Section 1.1 (Motivation):** State the problem landscape. Name limitations and gaps. Do not describe solutions or cite methods in detail. Open Chapter 1 with a high-level visual summary of the broad framework (e.g. SSL): one figure that labels input modality, architecture family, pre-training objective, whether the produced representation is continuous, and how it connects to downstream tasks. If a stronger version of this figure already lives in the literature review, promote (or duplicate) it into Section 1.1 rather than leave the introduction prose-only.
-
-**Section 1.2 (Contributions):** For each contribution, follow this template:
-1. One sentence naming the problem addressed (without re-explaining it if Section 1.1 already did).
-2. One sentence stating the key idea.
-3. One sentence stating the key property or advantage.
-4. One sentence describing the evaluation scope (tasks, corpora, conditions). Name the tasks individually rather than aggregated as a domain ("ASR, KS, IC, ER, SID", not "five speech tasks").
-5. One sentence with the quantitative outcome: name the magnitude of improvement, the baseline or competing method, and at least one representative task. Pattern: "Method M improves over baseline B on task T by X points / X% under condition C." If two outcomes matter (e.g. clean and noisy), give both.
-
-Steps 4 and 5 may merge into one sentence when the prose flows naturally; both pieces of information must be present. Do not describe internal mechanisms such as specific loss terms, matrix operations, or architectural details. These belong in the methodology chapters.
-
-**Section 1.3 (Organisation):** Brief. Two to three sentences per chapter. Do not restate the unifying theme if it was already introduced.
-
-### 3.2 Contribution subsection openings
-
-Vary the syntactic opening of each contribution subsection. Do not start consecutive subsections with "The first/second/third contribution addresses..."
-
-**Good pattern:**
-- Subsection 1: "To address [problem], we introduce..."
-- Subsection 2: "Building on [previous contribution], we propose..."
-- Subsection 3: "While [previous approach] requires [constraint], the third contribution removes this requirement by..."
-
-### 3.3 No duplicate lists
-
-If downstream tasks are enumerated in Section 1.1, do not re-enumerate them in Section 1.2. One list is sufficient. The full enumeration belongs in the literature review or experimental setup.
-
-### 3.4 Unifying theme stated once
-
-The thesis unifying theme should be stated clearly in one location. A brief reminder is acceptable in the thesis organisation section, but full re-explanation is not.
-
----
-
-## 4. Sentence-Level Checks
-
-### 4.1 Complete sentences
-
-Every sentence must have a subject and a verb. No fragments. No telegraphic phrasing.
-
-**Bad:** `Classifies the fundamental pitch of isolated instrumental notes.`
-**Good:** `This task classifies the fundamental pitch of isolated instrumental notes.`
-
-### 4.2 Ambiguous pronouns
-
-Replace "this", "they", "it" with the specific noun when the antecedent is unclear.
-
-**Bad:** `They additionally show that such discrete labels...`
-**Good:** `The authors of [citation] additionally show that such discrete labels...`
-
-### 4.3 Paragraph cohesion
-
-Two symmetric rules govern paragraph length:
-
-1. **Single-sentence paragraphs.** Every paragraph has at least two sentences. If it cannot be expanded, merge it with an adjacent paragraph.
-
-2. **Over-fragmentation.** Conversely, do not break a single logical movement into two consecutive paragraphs. Prof. Chng's verbatim phrasing on this is: *"Join the text. Your paragraph breaks too finely. Same idea can be merged!"* When two consecutive paragraphs share the same grammatical subject (or refer to it by pronoun) and the second opens with "Despite", "However", "Although", or "Nonetheless" referring back to the first, merge them. Drop any meta-sentence that only restates intent ("This thesis identifies three key limitations...") if the next paragraph already enumerates them.
-
-Counter-rule: if the second paragraph introduces a new subject, a new section's claim, or a list of items that justify a separate paragraph for visual scanning, leave the break. Merging is the default only when the logical movement is continuous.
-
-### 4.4 Terminological precision
-
-Do not mix the artifact (representation) with the generator (model). Do not use "fine-tune a representation" when you mean "fine-tune the model". Do not conflate "noise" with "acoustic events" unless the context is unambiguous.
-
-### 4.5 Acronym discipline
-
-Expand every acronym on first use, even common ones (CNN, GPU, SSL). After first expansion, use only the acronym.
-
----
-
-## 5. Formatting and Notation (LaTeX)
-
-### 5.1 British spelling
-
-Use British English throughout. Search each chapter for "-ize", "-ization", "-eled", "-eling" and correct all instances.
-
-| American (avoid) | British (use) |
-|---|---|
-| labeled | labelled |
-| modeling | modelling |
-| initialize | initialise |
-| optimize | optimise |
-| generalize | generalise |
-| organize | organise |
-| analyze | analyse |
-
-### 5.2 Notation consistency
-
-| Type | Format | Example |
+| | Thesis chapter | Conference paper |
 |---|---|---|
-| Scalar | italic, not bold | $t$, $D$, $\lambda$ |
-| Vector | bold lowercase | $\boldsymbol{x}$, $\boldsymbol{z}$ |
-| Matrix | bold uppercase | $\mathbf{W}$, $\mathbf{C}$ |
-| Function | plain italic | $f(\cdot)$, $\sigma(\cdot)$ |
-| Set / space | calligraphic | $\mathcal{X}$, $\mathcal{D}$ |
+| Roadmap | "The chapter is organised as follows. Section 4.1 first ..." (J), "Chapter 3 is organized as follows. Sec. 3.1 ..." (H) | No "remainder of this paper ..." |
+| Contributions | One item per chapter (J: bold label + citation; H: "Chapter 3: We propose ..."), with numbers and the paper and chapter it comes from (ES) | Prose, or inline (i)/(ii)/(iii) |
+| Experiment headings | Declarative ("Ablation study", "Effect of X") | Question framing allowed |
+| Related work | Ch. 2 only | In each paper |
+| Limitations | Where the design choice is made, plus a conclusion section | Briefly, after results |
 
-### 5.3 Equation introduction
+## 5. Before calling a thesis finished
 
-Every equation must be preceded by a complete sentence that explains what it computes. The reader must never encounter an equation without knowing its purpose.
+Run each as a separate pass:
 
-### 5.4 Colons and semicolons in formal prose
+1. **Citation fidelity, chapter by chapter**: open each cited paper and check the sentence. Typical fixes: "Studies by \cite{a} and \cite{b} have shown" → "A survey \cite{a} has shown"; a citation block split so each category cites only its own papers; unsupported keys removed; derived numbers (relative reductions, averages) recomputed.
+2. **Headline numbers** identical in abstract, Ch. 1, chapter opening, chapter summary and conclusion. A re-run or a newly added baseline changes all of them.
+3. **Terminology and macros**, every occurrence at once: one name per concept, one hyphenation ("pre-trained" or "pretrained"), one acronym expansion, and the project's own cross-reference macros instead of `Figure~\ref{}`. Some thesis classes define their own `\cref`; check before loading `cleveref`.
+4. **Bibliography**: unused entries removed, wrong DOIs fixed, retracted papers dropped, arXiv entries replaced by published versions.
+5. **Front matter**: Symbols and Acronyms list matching usage, list of publications, NTU statements with no template placeholders.
 
-Avoid colons to introduce clauses and semicolons to join independent clauses. Use full stops instead. Colons are acceptable before lists or formal definitions. Semicolons are acceptable only to separate list items that themselves contain commas.
+## Delivering revisions
 
-### 5.5 Capitalisation
-
-Do not capitalise common nouns or compound terms unless they are proper nouns or established names. "audio large language models" not "Audio Large Language Models". Exception: benchmark names (SUPERB, MARBLE).
-
----
-
-## 6. Revision Workflow
-
-When revising existing text:
-
-1. **Read the full section first** to understand context before making local changes.
-2. **Produce old → new pairs** for manual application in Overleaf. Do not rewrite entire files.
-3. **Minimal diff.** Change only what the feedback requires. Do not rewrite surrounding paragraphs.
-4. **Preserve LaTeX commands.** Keep all `\cite{}`, `\ref{}`, `\label{}`, `\gls{}`, `\thesisrevision{}` commands intact.
-5. **Mark pending items** as `\textit{TBD}` in black. Mark hypotheses or incomplete sections in `\textcolor{red}{}`.
-
----
-
-## 7. Pre-Submission Checklist
-
-Run through these checks before sending any chapter:
-
-- [ ] Read every sentence aloud. If you run out of breath, split it.
-- [ ] Search for "ensure", "guarantee", "demand", "too large", "the most", "novel". Soften all.
-- [ ] Search for undefined acronyms. First use must have expansion.
-- [ ] Verify all symbols are defined on or near first use.
-- [ ] Verify notation consistency: vectors bold, matrices bold uppercase, scalars plain italic.
-- [ ] Search for American spellings: "-ize", "-ization", "-eled", "-eling".
-- [ ] Verify every equation has a preceding sentence.
-- [ ] Check for ambiguous "this", "they", "it". Replace with specific nouns.
-- [ ] Check for single-sentence paragraphs. Merge or expand.
-- [ ] Check for over-fragmented paragraphs: same subject, contrastive opener ("Despite", "However"), continuous logical flow. Merge them.
-- [ ] Verify upstream vs downstream attribution is clear.
-- [ ] Remove colons used to introduce clauses and semicolons used to join independent clauses. Split into two sentences.
-- [ ] Remove unnecessary capitalisation of common nouns.
-- [ ] In the abstract and §1.2 contribution paragraphs, verify that each result claim names the magnitude, baseline, corpus, and the individual tasks (not aggregated as a domain). Flag missing pieces with `MISSING-NUMBERS`.
-- [ ] In Chapter 1, verify that a high-level visual figure exists near the opening. If only prose is present, flag with `NO-CH1-FIGURE`.
-- [ ] Verify each section opens with context before technical detail.
-- [ ] Check that no idea is stated twice across consecutive paragraphs.
-- [ ] Remove all filler connectives ("Furthermore", "Besides", "Additionally") unless logically necessary.
-- [ ] Remove all em-dashes. Restructure with commas or full stops.
-- [ ] Remove explanatory parentheses. Promote to proper clauses.
-
----
-
-## 8. Section-Specific Guidance
-
-### 8.1 Abstract
-
-Three to four sentences maximum per component: background, problem, method, result. No citations. No acronym definitions beyond the most essential. **Include numbers.** Prof. Chng explicitly asks for them when they are missing: "Add some numbers of performance, to improve by how much, is it sota? etc.", and again "% over what corpus using what methods over what competitive methods missing". For each result claim, include the magnitude (X points or X%), the corpus or benchmark, and the competing method. Name the tasks individually (e.g. "ASR, KS, IC, ER, SID") rather than aggregated as a domain ("five speech tasks"). If a result is genuinely state of the art, say so; if it is competitive but not SOTA, use the word "competitive" with the named comparison method.
-
-### 8.2 Introduction (Paper)
-
-Follow the funnel structure: broad context (2-3 sentences) → specific problem (2-3 sentences) → gap in existing work (2-3 sentences) → proposed approach (2-3 sentences) → contributions list (numbered, one sentence each) → paper organisation (optional, one sentence per section).
-
-### 8.3 Related Work
-
-Organise by theme, not chronologically. Each paragraph covers one theme. The final sentence of each paragraph positions the current work relative to the reviewed literature. Do not merely list papers.
-
-### 8.4 Method
-
-Open with a problem formulation paragraph that defines notation. Follow with subsections for each component. End each subsection by connecting the component to the overall method. Use algorithm blocks for procedural steps.
-
-### 8.5 Experiments
-
-Open with experimental setup (dataset, metrics, baselines, implementation). Follow with results organised by research question or hypothesis. Each result paragraph: state the finding, cite the table or figure, explain why. Do not speculate beyond what the data shows.
-
-**Question-driven structure (conference papers):** For short papers (e.g. Interspeech, ICASSP), organising experiments around explicit research questions is effective. Frame each subsection as a question the reader would naturally ask, then answer it with evidence.
-
-**Pattern:**
-```
-Question 1: Why can't we directly merge HuBERT and MERT rather than
-distill them and merge them?
-
-Table 1 demonstrates that naively merging HuBERT and MERT by averaging
-their weights leads to poor performance across all tasks. [evidence follows]
-```
-
-This is distinct from inline rhetorical questions (which remain prohibited, see Section 9). Structural questions are paragraph or subsection headings that frame the experimental narrative. They are acceptable in conference papers. In thesis chapters, prefer declarative subsection titles ("Effect of interpolation weights") over question titles, unless the chapter is adapting a published paper that already uses question framing.
-
-### 8.6 Conclusion
-
-Three paragraphs maximum. Summarise contributions without re-explaining methods. State limitations honestly. Suggest concrete future directions, not vague aspirations.
-
----
-
-## 9. Common Patterns to Avoid
-
-| Pattern | Problem | Fix |
-|---|---|---|
-| "In this work, we propose..." repeated | Redundant across abstract, intro, and method | State once in the introduction. In method, jump directly into formulation. |
-| Inline rhetorical questions | Informal tone | Rewrite as declarative statements. |
-| "It is worth noting that" | Filler | Delete the phrase. Start with the actual content. |
-| Three-way synonym chains | Verbose | Pick the most precise word. Use it once. |
-| "In order to" | Verbose | Replace with "To". |
-| "Due to the fact that" | Verbose | Replace with "Because". |
-| "A number of" | Vague | Replace with "Several" or give the actual number. |
-| "In the context of" | Verbose | Replace with "In" or "For". |
-| "It can be seen that" | Empty | Delete. State the observation directly. |
-| "We can observe that" | Empty | Delete. State the observation directly. |
-| "As mentioned earlier" | If it needs re-mentioning, re-state the fact. Otherwise delete. | Either a brief phrase or cut entirely. |
-
-**Note on structural vs inline questions:** The ban on rhetorical questions (row 2) applies to inline questions embedded in flowing prose, e.g. "But what happens when we add noise?". It does NOT apply to explicit question-framed subsection headings used to organise experimental narratives (see Section 8.5). The distinction is: if the question acts as a section organiser and is immediately followed by evidence, it is structural. If it appears mid-paragraph as a stylistic device, it is rhetorical and should be rewritten.
-
----
-
-## 10. Voice Profile
-
-This section captures the author's natural writing register. When producing new text, write within these patterns. They are compatible with all error-avoidance rules in Sections 1–9.
-
-### 10.1 Register and tone
-
-The target register is **semi-formal and confident**. Not stiff or impersonal, not conversational. The writing should read like an experienced researcher explaining a method to a peer, not like a textbook or a blog post.
-
-**Characteristic patterns:**
-- Active voice with "we" for the author's contributions: "We propose to learn...", "We extend the concept of...", "We posit that..."
-- Active voice with named subjects for others' work: "DistilHuBERT distils the knowledge of HuBERT into..."
-- Passive voice only for general facts or when the agent is genuinely irrelevant: "The model is initialised by copying the CNN encoder..."
-- Use "e.g." and "i.e." naturally inline: "...general representations, e.g. audio large language models."
-- Prefer two short sentences over a semicolon or a clause-introducing colon. Do not join independent clauses with a semicolon where a full stop works. Not "...requires complete retraining; this limits adaptability." but "...requires complete retraining. This limits adaptability." (See 1.7.)
-
-### 10.2 Paragraph architecture
-
-Every paragraph follows the **problem-first** pattern:
-
-1. Open with the gap, limitation, or question that motivates the paragraph.
-2. Pivot to the approach, method, or finding that addresses it.
-3. Close with the implication or connection to the next paragraph.
-
-**Example (from the author's published work):**
-```
-An intuitive approach to get a unified speech+music representation would be
-to pre-train a single model on both domains. However, pre-training from
-scratch is computationally expensive and most times infeasible for academic
-research. A more practical alternative is knowledge distillation, where a
-smaller model can learn from multiple larger teacher models.
-```
-
-The opening sentence names the naive approach (implicitly: the gap is that this approach is expensive). The second sentence states the limitation. The third pivots to the alternative. No filler, no meta-commentary.
-
-### 10.3 Concise motivation sentences
-
-Motivation sentences should be tight and functional. State the desideratum and the reason in one sentence. Do not build up to the point across three sentences.
-
-**Author's natural pattern:**
-```
-A unified model is desirable for applications that require general
-representations, e.g. audio large language models.
-```
-
-**Avoid inflated version:**
-```
-In recent years, there has been growing interest in developing models that
-can handle multiple audio domains simultaneously. Such models would be
-particularly useful for applications that demand general-purpose
-representations. One important example of such applications is audio large
-language models.
-```
-
-### 10.4 Numbered inline reasoning
-
-When listing advantages, reasons, or factors, use numbered prose items with bold headers rather than bullet points. This is a distinctive structural choice in the author's writing.
-
-**Pattern:**
-```
-We identify two key advantages of task arithmetic:
-
-1. Computational Efficiency: Unlike ensemble distillation, which requires
-training with six prediction heads, task arithmetic involves distilling each
-teacher separately. This reduces GPU memory usage during distillation.
-
-2. Flexibility: Task arithmetic allows dynamic adjustment of domain
-contributions through interpolation weights. In contrast, ensemble
-distillation fixes the balance between domains during pre-training.
-```
-
-Each numbered item opens with a bold label, gives one sentence of explanation, then one sentence of contrast or implication. Keep to 2–4 items. If the list exceeds 4, reconsider whether the items are genuinely parallel.
-
-### 10.5 Transitional phrases (preferred set)
-
-The author's natural transitions, used sparingly and only when logically warranted:
-
-| Purpose | Preferred phrases |
-|---|---|
-| Logical consequence | "Thus,", "Hence," |
-| Emphasis on importance | "Crucially,", "Notably," |
-| Contrast | "However,", "In contrast,", "While [X], [Y]..." |
-| Concession | "Nonetheless,", "While effective, such an approach..." |
-| Positing | "We posit that...", "We hypothesise that..." |
-| Hedged interpretation | "This suggests that...", "Such results may be justified by..." |
-| Pivoting to proposal | "To address this, we...", "A more practical alternative is..." |
-
-**Avoid:** "Furthermore,", "Moreover,", "Additionally,", "Besides,", "It is also worth noting that,", "On the other hand,"
-
-### 10.6 Confidence calibration in prose
-
-The author calibrates hedging to the strength of evidence:
-
-| Evidence level | Phrasing |
-|---|---|
-| Proven by theorem or formal argument | "X holds", "X follows from" |
-| Supported by experimental table | "X achieves / yields / outperforms" (direct claim) |
-| Supported by experimental trend | "X suggests that...", "X indicates that..." |
-| Plausible interpretation of results | "Such results may be justified by...", "This may be because..." |
-| Hypothesis for future work | "We posit that...", "It is plausible that..." |
-| Speculative | "One possible direction is...", "It remains to be seen whether..." |
-
-This is finer-grained than the overclaiming prevention table (Section 2.1). Section 2.1 prevents wrong word choices. This table governs sentence-level framing of claims.
-
-### 10.7 What the author's writing does NOT do
-
-To preserve authenticity, avoid these patterns that are NOT part of the author's voice, even if they are common in academic writing:
-
-- **No "firstly / secondly / thirdly"** — use "First, ... Second, ..." or numbered items.
-- **No "the remainder of this paper is organised as follows"** — if needed, state it more directly: "Section 2 reviews related work. Section 3 describes the proposed method."
-- **No "to the best of our knowledge"** — if the claim needs hedging, hedge the claim itself.
-- **No "in this paper, we" at the start of the abstract** — start with the problem or the domain context.
-- **No "we believe that"** — use "we posit that" or simply state the claim with appropriate hedging.
-- **No "it should be noted that"** or "it is important to mention that" — state the content directly.
-- **No "leveraging"** — use "using" or "exploiting" depending on context.
-- **No "utilising"** — use "using".
-- **No "showcase"** — use "demonstrate" or "show".
-- **No "delve into"** — use "examine", "analyse", or "investigate".
-
----
-
-## 11. Conference Paper vs Thesis Adjustments
-
-Some voice patterns behave differently across formats. When writing, check which format applies.
-
-| Feature | Conference paper | Thesis chapter |
-|---|---|---|
-| Question-framed experiment sections | Acceptable and effective | Convert to declarative subsection titles |
-| Numbered contributions in introduction | One sentence each | Up to four sentences each (problem, idea, advantage, result) |
-| "We" usage | Throughout | Throughout, but can mix with passive for variety |
-| Abstract length | 150–200 words, no citations | 200–300 words, may include 1–2 key citations |
-| Related work depth | One paragraph per theme, 2–4 sentences | One subsection per theme, full treatment |
-| Results discussion | Terse: finding + table reference + one-line explanation | Extended: finding + table + analysis + connection to thesis narrative |
-| Limitations | 1–2 sentences in conclusion | Dedicated subsection with honest assessment |
+Read the whole section first, keep the diff minimal, preserve every LaTeX command (`\cite`, `\ref`, `\label`, `\gls`, `\thesisrevision`), mark pending items `\textit{TBD}` and unverified hypotheses `\textcolor{red}{...}`. Deliver edits the way the student's project `CLAUDE.md` says; without one, give old → new pairs the student can paste (Overleaf).
